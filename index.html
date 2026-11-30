@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hira Pharmacy — Offline Pharmacy Software for Windows</title>
-<meta name="description" content="Offline pharmacy software for Windows: fast billing, expiry and low-stock alerts, sell by the strip or tablet, a Short List for restocking, suppliers, reports and optional GST. Mouse-free billing with your own shortcut keys. Download Hira Pharmacy 2.14.0.">
+<meta name="description" content="Offline pharmacy software for Windows: fast billing, expiry and low-stock alerts, sell by the strip or tablet, a Short List for restocking, suppliers, reports and optional GST. Mouse-free billing, and a Counter Mode that lets staff sell while the rest needs your PIN. Download Hira Pharmacy 2.15.0.">
 <meta name="theme-color" content="#060d24">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="canonical" href="https://nayahiradigital.store/">
@@ -23,7 +23,7 @@
   "name": "Hira Pharmacy",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "2.14.0",
+  "softwareVersion": "2.15.0",
   "description": "Offline pharmacy management software: billing, stock and expiry alerts, suppliers, cash book and reports.",
   "downloadUrl": "https://nayahiradigital.store/download/",
   "author": { "@type": "Organization", "name": "Hira Technologies" }
@@ -258,8 +258,6 @@
   .cloud-fine { margin-top: 14px; color: var(--muted); font-size: 0.88rem; }
   .phone-stage { display: grid; place-items: center; position: relative; }
   .phone-stage::before { content: ""; position: absolute; inset: 6% 8%; filter: blur(50px); background: radial-gradient(60% 55% at 50% 45%, rgba(74, 222, 128, 0.30), rgba(59, 100, 220, 0.32) 60%, transparent 78%); z-index: 0; }
-  .phone { position: relative; z-index: 1; width: 280px; border-radius: 38px; padding: 11px; background: #0b1220; box-shadow: 0 40px 70px -28px rgba(10, 26, 74, 0.6), inset 0 0 0 2px #26324d; }
-  .phone-screen { border-radius: 28px; overflow: hidden; background: #f4f6fa; color: #0f172a; font-size: 12px; }
   .ph-top { background: linear-gradient(180deg, #1e3a8a, #16296b); color: #fff; padding: 16px 14px 12px; }
   .ph-top b { display: block; font-size: 14px; }
   .ph-top small { display: flex; align-items: center; gap: 5px; opacity: 0.85; margin-top: 2px; }
@@ -300,7 +298,9 @@
   .dl-qr { border: 1px solid var(--line); border-radius: 12px; padding: 4px; background: #fff; }
   .dl-fine { font-size: 0.88rem; }
   @media (max-width: 760px) { .dl-grid { grid-template-columns: 1fr; } .dl-qr { display: none; } }
+  .phone-screen.is-live { background: #f4f6fa; color: #0f172a; font-size: 12px; }
 </style>
+<link rel="stylesheet" href="assets/phone.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -352,7 +352,7 @@
 
 <section class="hero" id="top">
   <div class="container hero-inner">
-    <a class="pill-new" href="releases.html"><b>New</b> Version 2.14.0 — bill without the mouse, with your own keys <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:1em;height:1em"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="pill-new" href="releases.html"><b>New</b> Version 2.15.0 — Counter Mode: your staff only sell, the rest needs your PIN <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:1em;height:1em"><path d="m9 6 6 6-6 6"/></svg></a>
     <h1>Run your whole pharmacy from one <span class="grad">fast, offline app.</span></h1>
     <p class="lede">Billing, stock, expiry alerts, suppliers and reports, all on your own Windows PC. No internet needed, and your data stays in your shop.</p>
 
@@ -365,7 +365,7 @@
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg> Get your license on WhatsApp
       </a>
     </div>
-    <p class="hero-meta"><strong>Version 2.14.0</strong> · Windows 10 / 11 (64-bit) · 86 MB · Free to download</p>
+    <p class="hero-meta"><strong>Version 2.15.0</strong> · Windows 10 / 11 (64-bit) · 86 MB · Free to download</p>
     <p class="hero-meta">A license key activates the software after you install it.</p>
     <p class="mobile-note">Hira Pharmacy installs on a Windows PC. Tap the button to send yourself the download link.</p>
     <p class="nonwin-note">Heads up: Hira Pharmacy is a Windows application and won't run on this device.</p>
@@ -419,7 +419,7 @@
       <div class="dl-card reveal">
         <div class="dl-ico">PC</div>
         <h3>Hira Pharmacy for Windows</h3>
-        <p>Version 2.14.0 &middot; Windows 10 / 11 (64-bit) &middot; 86 MB. A license key activates it after you install.</p>
+        <p>Version 2.15.0 &middot; Windows 10 / 11 (64-bit) &middot; 86 MB. A license key activates it after you install.</p>
         <a class="btn btn-primary btn-lg" data-download href="https://nayahiradigital.store/download/" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg> <span class="dl-label">Download for Windows</span></a>
         <p class="dl-fine">Updating? Install over your old version. Your data stays.</p>
       </div>
@@ -713,6 +713,9 @@
       <p>Less typing at the counter, and clear answers about what to order, what to send back and where your money is stuck.</p>
     </div>
     <div class="smart-grid">
+      <article class="smart-card reveal"><h3>New in 2.15.0: Counter Mode</h3><p>Your sales staff see only the Sales screen. Stock, purchases, reports and settings ask for your Admin PIN, and you decide whether staff may give a discount or change a price.</p></article>
+      <article class="smart-card reveal"><h3>New in 2.15.0: Prices stay as typed</h3><p>Arrow keys no longer change a price by a few paisas in the purchase list, and the quantity arrows are back on the Sales cart.</p></article>
+      <article class="smart-card reveal"><h3>New in 2.15.0: Clearer side menu</h3><p>Larger text, more space and easier targets, so the right page is found quickly.</p></article>
       <article class="smart-card reveal"><h3>21,000 medicines, built in</h3><p>Type a name and the salt, company, pack and MRP from the DRAP price list fill in by themselves. Adding stock takes seconds, not hours.</p></article>
       <article class="smart-card reveal"><h3>Same-salt alternatives</h3><p>Customer asks for a medicine you do not have? Hira shows what you do have with the same salt and strength, cheapest first. One click adds it to the bill.</p></article>
       <article class="smart-card reveal"><h3>Insights for the owner</h3><p>What to reorder (with a WhatsApp order for each supplier), what to send back before it expires, what has not sold in 60 days, and your best earners.</p></article>
@@ -736,7 +739,7 @@
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Private and encrypted</b><span>Your backups are locked with your own recovery code. Nobody else, including us, can read them.</span></div></li>
         </ul>
         <ol class="cloud-steps">
-          <li>Update to 2.14.0</li>
+          <li>Update to 2.15.0</li>
           <li>Start the free trial in Hira</li>
           <li>Install Hira Live and link your phone</li>
         </ol>
@@ -747,7 +750,7 @@
         <p class="cloud-fine">1-day free trial, no code needed: open Hira → Settings → Cloud. Android 7 or newer. Hira Cloud is a monthly add-on; message us on WhatsApp for the price.</p>
       </div>
       <div class="phone-stage reveal" aria-hidden="true">
-        <div class="phone"><div class="phone-screen">
+        <div class="phone"><div class="phone-screen is-live">
           <div class="ph-top"><b>Star Pharmacy</b><small><i></i> Live. Updated just now</small></div>
           <div class="ph-body">
             <div class="ph-hero"><small>Today's sales</small><b>Rs. 48,250</b><small>&#9650; 12% vs yesterday &middot; 63 bills</small></div>
@@ -759,6 +762,7 @@
             </div>
             <div class="ph-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:66%"></i><i class="t" style="height:90%"></i></div>
           </div>
+          <div class="ph-body" style="padding-top:0"><div class="ph-card"><small>Last bill &middot; 2 minutes ago</small><b>Rs. 1,240</b></div><div class="ph-card"><small>Udhaar to collect</small><b>Rs. 12,500</b></div></div>
           <div class="ph-nav"><span class="on">Home</span><span>Bills</span><span>Stock</span><span>Expiry</span></div>
         </div></div>
       </div>
@@ -906,7 +910,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year">2026</span> Hira Technologies · Version 2.14.0</span>
+      <span>© <span id="year">2026</span> Hira Technologies · Version 2.15.0</span>
       <span>Made in Pakistan · Support on <a class="js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp</a></span>
     </div>
   </div>

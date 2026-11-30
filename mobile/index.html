@@ -53,14 +53,10 @@
   .hero-phones { display: flex; justify-content: center; align-items: flex-start; gap: 18px; position: relative; }
   .hero-phones .phone { width: 230px; }
   .hero-phones .phone:nth-child(2) { margin-top: 48px; }
-  .phone { position: relative; z-index: 1; width: 280px; border-radius: 38px; padding: 11px; background: #0b1220; box-shadow: 0 40px 70px -28px rgba(10, 26, 74, 0.6), inset 0 0 0 2px #26324d; }
-  .phone-screen { border-radius: 28px; overflow: hidden; background: #f4f6fa; }
-  .phone-screen img { width: 100%; aspect-ratio: 496 / 751; object-fit: cover; object-position: top; }
   @media (min-width: 960px) {
     .hero-grid { grid-template-columns: 1.05fr 0.95fr; padding: 88px 0 96px; }
     .hero-qr { display: flex; }
   }
-  @media (max-width: 520px) { .hero-phones .phone { width: 150px; border-radius: 28px; padding: 7px; } .hero-phones .phone-screen { border-radius: 21px; } .hero-phones { gap: 12px; } .hero-phones .phone:nth-child(2) { margin-top: 28px; } }
 
   .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .feat { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm); }
@@ -97,13 +93,15 @@
   .compat li .ic { color: var(--green-600); margin-top: 4px; width: 1.1em; height: 1.1em; stroke-width: 2.6; }
   .compat .soon .ic { color: var(--amber-600); }
   @media (max-width: 720px) { .compat { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .hero-phones .phone { width: 150px; } .hero-phones { gap: 12px; } .hero-phones .phone:nth-child(2) { margin-top: 28px; } }
 </style>
+<link rel="stylesheet" href="../assets/phone.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="announce">
-  <b>New</b> — Hira Pharmacy now runs on your Android phone. No computer needed. <a href="../">Looking for the Windows version?</a>
+  <b>New</b> — Hira Pharmacy now runs on your Android phone. No computer needed. <a href="../">Looking for the Windows version (2.15.0)?</a>
 </div>
 
 <header class="nav">
@@ -156,8 +154,8 @@
         <div class="hero-qr"><img src="../assets/qr-hira-mobile.png" width="96" height="96" alt="QR code: scan with your phone camera to download Hira Pharmacy for Android"><span>On a computer? Scan this with your phone camera to download.</span></div>
       </div>
       <div class="hero-phones" aria-hidden="false">
-        <div class="phone"><div class="phone-screen"><img src="../assets/mobile-dashboard.png" width="496" height="751" alt="Dashboard showing today's sales, profit, bills and udhaar on a phone"></div></div>
-        <div class="phone"><div class="phone-screen"><img src="../assets/mobile-sales.png" width="496" height="751" alt="Sales screen with medicine search and cart on a phone"></div></div>
+        <div class="phone"><div class="phone-screen"><img src="../assets/mobile-search.png" width="618" height="1322" alt="Searching medicines while making a sale on a phone"></div></div>
+        <div class="phone"><div class="phone-screen"><img src="../assets/mobile-sales.png" width="618" height="1322" alt="A cart with its total and the Save and Print button on a phone"></div></div>
       </div>
     </div>
   </div>
@@ -189,10 +187,10 @@
       <p>Menus sit at the bottom under your thumb. Long lists become simple cards, and every form opens full screen.</p>
     </div>
     <div class="shots">
-      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-dashboard.png" width="496" height="751" alt="Dashboard" loading="lazy"></div></div><figcaption>Dashboard<small>Today at a glance</small></figcaption></figure>
-      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-sales.png" width="496" height="751" alt="Sales" loading="lazy"></div></div><figcaption>Sales<small>Search, add, save</small></figcaption></figure>
-      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-stock.png" width="496" height="751" alt="Stock shown as cards" loading="lazy"></div></div><figcaption>Stock<small>One card per medicine</small></figcaption></figure>
-      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-backup.png" width="496" height="751" alt="Backup and restore screen" loading="lazy"></div></div><figcaption>Backup<small>Save to Google Drive</small></figcaption></figure>
+      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-reports.png" width="618" height="1322" alt="Sales report" loading="lazy"></div></div><figcaption>Reports<small>Today at a glance</small></figcaption></figure>
+      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-sales.png" width="618" height="1322" alt="Sales" loading="lazy"></div></div><figcaption>Sales<small>Search, add, save</small></figcaption></figure>
+      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-stock.png" width="618" height="1322" alt="Stock shown as cards" loading="lazy"></div></div><figcaption>Stock<small>One card per medicine</small></figcaption></figure>
+      <figure class="reveal"><div class="phone"><div class="phone-screen"><img src="../assets/mobile-backup.png" width="618" height="1322" alt="Backup and restore screen" loading="lazy"></div></div><figcaption>Backup<small>Save to Google Drive</small></figcaption></figure>
     </div>
   </div>
 </section>
