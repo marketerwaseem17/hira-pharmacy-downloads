@@ -4,1040 +4,322 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hira Pharmacy — Offline Pharmacy Software for Windows</title>
-<meta name="description" content="Offline pharmacy software for Windows: fast billing, expiry and low-stock alerts, sell by the strip or tablet, a Short List for restocking, suppliers, reports and optional GST. Mouse-free billing, and a Counter Mode that lets staff sell while the rest needs your PIN. Download Hira Pharmacy 2.16.0.">
-<meta name="theme-color" content="#060d24">
+<meta name="description" content="Offline pharmacy software for Windows: fast billing, expiry and low-stock alerts, udhaar, purchases, reports and backup to your own Google Drive. Built for Pakistan's pharmacies by Hira Technologies.">
+<meta name="theme-color" content="#060b1c">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="canonical" href="https://nayahiradigital.store/">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=300">
+<link rel="stylesheet" href="assets/v3/home.css?v=2">
+<link rel="stylesheet" href="assets/v3/motion.css?v=2">
+<link rel="stylesheet" href="assets/v4/future.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hira Pharmacy — Offline Pharmacy Software for Windows">
-<meta property="og:description" content="Billing, expiry alerts, suppliers and reports in one offline pharmacy app. Sell by the strip or tablet, print receipts in one click.">
+<meta property="og:description" content="Billing, expiry alerts, udhaar, purchases and reports in one offline pharmacy app.">
 <meta property="og:url" content="https://nayahiradigital.store/">
 <meta property="og:image" content="https://nayahiradigital.store/assets/og.png?v=300">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Hira Pharmacy",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "2.16.0",
-  "description": "Offline pharmacy management software: billing, stock and expiry alerts, suppliers, cash book and reports.",
-  "downloadUrl": "https://nayahiradigital.store/download/",
-  "author": { "@type": "Organization", "name": "Hira Technologies" }
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hira Pharmacy","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.17.0","description":"Offline pharmacy management software: billing, stock and expiry alerts, suppliers, cash book and reports.","downloadUrl":"https://nayahiradigital.store/download/","author":{"@type":"Organization","name":"Hira Technologies"}}
 </script>
-<style>
-  /* ---------- hero ---------- */
-  .hero { position: relative; color: #fff; overflow-x: clip;
-    background:
-      radial-gradient(900px 520px at 88% -12%, rgba(34, 197, 94, 0.20), transparent 60%),
-      radial-gradient(1000px 680px at 2% 18%, rgba(59, 100, 220, 0.42), transparent 62%),
-      linear-gradient(180deg, #060d24 0%, #0a1a4a 62%, #112a70 100%); }
-  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,0.11) 1px, transparent 1.3px); background-size: 30px 30px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 62% at 50% 28%, #000, transparent 78%); mask-image: radial-gradient(ellipse 75% 62% at 50% 28%, #000, transparent 78%); }
-  .hero-inner { position: relative; text-align: center; padding: 72px 0 0; }
-  .pill-new { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #dbe5ff; font-size: 0.9rem; font-weight: 550; text-decoration: none; backdrop-filter: blur(6px); transition: background-color .15s; }
-  .pill-new:hover { background: rgba(255,255,255,0.14); }
-  .pill-new b { background: var(--green-500); color: var(--green-950); border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
-  .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.7rem); font-weight: 800; margin: 28px auto 0; max-width: 14.5em; letter-spacing: -0.038em; line-height: 1.04; }
-  .hero h1 .grad { background: linear-gradient(95deg, #86efac 0%, #4ade80 38%, #7dd3fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero .lede { max-width: 41rem; text-wrap: balance; margin: 26px auto 0; color: #bfcdf0; font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.55; }
-  .hero .cta-row { justify-content: center; margin-top: 38px; }
-  .hero-meta { margin-top: 20px; color: #9fb1dc; font-size: 0.93rem; }
-  .hero-meta strong { color: #fff; font-weight: 650; }
-  .hero-meta + .hero-meta { margin-top: 2px; }
-  .mobile-note, .nonwin-note { display: none; margin: 12px auto 0; font-size: 0.93rem; color: #ffd98a; max-width: 30em; }
-  html[data-platform="mobile"] .mobile-note { display: block; }
-  html[data-platform="other"] .nonwin-note { display: block; }
-  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 28px 0 0; padding: 0; list-style: none; color: #dbe5ff; font-weight: 550; font-size: 0.95rem; }
-  .trust li { display: flex; align-items: center; gap: 8px; }
-  .trust .ic { color: var(--green-400); width: 1.15em; height: 1.15em; stroke-width: 2.4; }
-
-  .hero-shot { position: relative; z-index: 3; max-width: 1080px; margin: 64px auto -150px; }
-  .hero-shot::before { content: ""; position: absolute; inset: 8% -4% -6%; z-index: -1; filter: blur(48px);
-    background: radial-gradient(60% 55% at 50% 40%, rgba(74, 222, 128, 0.30), rgba(59, 100, 220, 0.32) 55%, transparent 76%); }
-  .window { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.22); box-shadow: var(--shadow-lg); text-align: left; }
-  .window-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #eef2fb; border-bottom: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-  .window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #cdd6ea; display: block; }
-  .window-bar span { margin-left: 8px; }
-  .window img { width: 100%; }
-  .float { position: absolute; z-index: 4; display: none; align-items: center; gap: 12px; background: rgba(255,255,255,0.97); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; box-shadow: 0 24px 46px -18px rgba(6, 13, 36, 0.6); font-size: 0.88rem; text-align: left; }
-  .float b { display: block; font-weight: 700; font-size: 0.93rem; line-height: 1.25; }
-  .float .sub { color: var(--muted); font-size: 0.8rem; }
-  .float .dot { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; }
-  .float .dot .ic { width: 1.15em; height: 1.15em; stroke-width: 2.2; }
-  .float-a { left: -60px; top: 22%; }
-  .float-a .dot { background: var(--amber-100); color: var(--amber-600); }
-  .float-b { right: -60px; top: 10%; }
-  .float-b .dot { background: var(--green-100); color: var(--green-600); }
-  .float-c { right: -46px; bottom: 100px; flex-direction: column; align-items: stretch; width: 150px; padding: 8px; border-radius: 10px; gap: 0; }
-  .float-c img { border-radius: 6px; }
-
-  /* ---------- stats ---------- */
-  .stats { padding: 216px 0 8px; }
-  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 20px; }
-  .stat { text-align: center; padding: 0 8px; }
-  .stat-num { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; letter-spacing: -0.04em; color: var(--navy-600); line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .stat-label { color: var(--muted); font-size: 0.97rem; margin-top: 8px; }
-
-  /* ---------- feature grid ---------- */
-  .bento { display: grid; gap: 20px; grid-template-columns: 1fr; }
-  .bcard { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; overflow: hidden; transition: box-shadow .25s, transform .25s, border-color .25s; }
-  .bcard:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--line-2); }
-  .bcard h3 { font-size: 1.3rem; font-weight: 760; letter-spacing: -0.025em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .bcard p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
-  .tag-new { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; background: var(--green-500); color: var(--green-950); border-radius: 999px; padding: 3px 9px; }
-  .bvis { margin-top: auto; padding-top: 20px; }
-  .shot-crop { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-sm); aspect-ratio: 16 / 8.2; background: var(--soft); }
-  .shot-crop img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .mini { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
-  .mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; }
-  .mrow b { font-weight: 650; }
-  .mrow small { color: var(--muted); font-size: 0.8rem; display: block; line-height: 1.3; }
-  .chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
-  .chip-ok { background: var(--green-100); color: #15803d; }
-  .chip-warn { background: var(--amber-100); color: var(--amber-600); }
-  .chip-bad { background: var(--red-100); color: var(--red-600); }
-  .chip-info { background: var(--navy-100); color: var(--navy-600); }
-  .mseg { display: inline-flex; padding: 3px; background: #e6ebf5; border-radius: 10px; gap: 2px; }
-  .mseg span { padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 650; color: var(--muted); }
-  .mseg .on { background: #fff; color: var(--navy-600); box-shadow: var(--shadow-sm); }
-  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .price-tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 6px; text-align: center; }
-  .price-tile small { display: block; color: var(--muted); font-size: 0.74rem; font-weight: 600; }
-  .price-tile b { font-size: 1.05rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-  .bars { display: flex; align-items: flex-end; gap: 9px; height: 112px; padding: 8px 4px 0; }
-  .bars i { flex: 1; border-radius: 7px 7px 3px 3px; background: linear-gradient(180deg, #5b86e8, var(--navy-600)); display: block; }
-  .bars i:last-child { background: linear-gradient(180deg, #4ade80, var(--green-600)); }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .bcard.dark { background: linear-gradient(160deg, var(--navy-900), var(--navy-700)); color: #fff; border-color: transparent; }
-  .bcard.dark p { color: #bfcdf0; }
-  .bcard.dark .ticks-mini { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .ticks-mini li { display: flex; gap: 10px; align-items: center; color: #e3ebff; font-weight: 550; font-size: 0.98rem; }
-  .ticks-mini .ic { color: var(--green-400); stroke-width: 2.6; width: 1.2em; height: 1.2em; }
-  .map-row { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.86rem; }
-  .map-row code { font: inherit; color: var(--muted); }
-  .map-row .arrow { color: var(--navy-500); }
-  .map-row .ic { color: var(--green-600); width: 1.1em; height: 1.1em; stroke-width: 2.6; }
-
-  /* ---------- receipts ---------- */
-  .split { display: grid; gap: 56px; align-items: center; }
-  .split h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
-  .split .lead { color: var(--muted); font-size: 1.15rem; margin: 18px 0 28px; }
-  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .ticks li { display: flex; gap: 14px; align-items: flex-start; }
-  .ticks .ic { color: var(--green-600); margin-top: 4px; width: 1.3em; height: 1.3em; stroke-width: 2.5; }
-  .receipt-stage { background: linear-gradient(160deg, var(--navy-100), #d8e2fb); border-radius: 30px; padding: 52px 24px; display: grid; place-items: center; position: relative; overflow: hidden; }
-  .receipt-stage::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(34,197,94,.25), transparent 65%); right: -80px; top: -80px; }
-  .receipt-stage img { position: relative; width: min(290px, 72%); border-radius: 8px; box-shadow: 0 40px 70px -26px rgba(10, 21, 54, 0.6); transform: rotate(-2deg); }
-
-  /* ---------- product tour ---------- */
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
-  .tab { font: inherit; font-weight: 650; font-size: 0.97rem; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s; }
-  .tab:hover { border-color: var(--navy-500); }
-  .tab[aria-selected="true"] { background: var(--navy-600); color: #fff; border-color: var(--navy-600); box-shadow: 0 10px 22px -12px rgba(30, 58, 138, 0.9); }
-  .tour-stage { max-width: 1080px; margin-inline: auto; }
-  .tour-stage .window { border: 1px solid var(--line-2); box-shadow: 0 34px 70px -34px rgba(10, 21, 54, 0.45); }
-  .panel[hidden] { display: none; }
-  .panel figcaption { text-align: center; margin: 26px auto 0; max-width: 44rem; color: var(--muted); font-size: 1.08rem; }
-
-  /* ---------- comparison ---------- */
-  .compare-wrap { overflow-x: auto; border-radius: var(--r-lg); box-shadow: var(--shadow-md); border: 1px solid var(--line); background: #fff; }
-  .compare { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; }
-  .compare thead th { text-align: left; padding: 20px 26px; background: var(--navy-950); color: var(--navy-200); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-  .compare thead th:first-child { width: 20%; }
-  .compare thead th.col-hira { background: linear-gradient(135deg, var(--navy-600), #145a3a 160%); color: #eafff1; }
-  .compare thead th.col-hira b { display: block; color: #fff; font-size: 1.02rem; letter-spacing: -0.01em; text-transform: none; margin-top: 2px; }
-  .compare tbody th { text-align: left; padding: 20px 26px; font-weight: 700; color: var(--navy-700); white-space: nowrap; border-bottom: 1px solid var(--line); }
-  .compare tbody td { padding: 20px 26px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
-  .compare td.cell-other { color: var(--muted); }
-  .compare td.cell-other::before { content: "✕"; display: inline-block; margin-right: 10px; color: #c23b3b; font-weight: 800; }
-  .compare td.cell-hira { background: rgba(34, 197, 94, 0.07); color: var(--navy-900); font-weight: 600; }
-  .compare td.cell-hira .ic { color: var(--green-600); margin-right: 8px; width: 1.15em; height: 1.15em; vertical-align: -3px; stroke-width: 2.6; }
-  .compare-note { margin-top: 18px; color: var(--muted); font-size: 0.93rem; text-align: center; }
-
-  @media (max-width: 720px) {
-    .compare-wrap { overflow: visible; border: 0; box-shadow: none; background: transparent; }
-    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; min-width: 0; }
-    .compare thead { display: none; }
-    .compare tbody tr { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 14px; padding: 18px 18px 6px; box-shadow: var(--shadow-sm); }
-    .compare tbody th { padding: 0 0 10px; border: 0; font-size: 1.08rem; white-space: normal; }
-    .compare tbody td { padding: 10px 0 12px; border: 0; border-top: 1px solid var(--line); }
-    .compare td.cell-hira { background: transparent; }
-    .compare td.cell-other::before, .compare td.cell-hira::before { content: attr(data-label); display: block; margin: 0 0 3px; color: var(--muted); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
-    .compare td.cell-hira::before { color: var(--green-600); }
-  }
-  /* ---------- steps ---------- */
-  .steps { display: grid; gap: 20px; counter-reset: s; }
-  .step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px 28px 30px; box-shadow: var(--shadow-sm); }
-  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(145deg, var(--navy-500), var(--navy-700)); color: #fff; font-weight: 800; margin-bottom: 20px; box-shadow: 0 12px 22px -12px rgba(30, 58, 138, 0.9); }
-  .step h3 { font-size: 1.25rem; font-weight: 750; margin-bottom: 8px; letter-spacing: -0.02em; }
-  .step p { color: var(--muted); }
-  .steps-cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-
-  /* ---------- plans ---------- */
-  .plans { max-width: 440px; margin-inline: auto; display: grid; gap: 16px; grid-template-columns: 1fr; }
-  .plan { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .25s; }
-  .plan:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
-  .plan h3 { font-size: 1.15rem; font-weight: 760; letter-spacing: -0.02em; }
-  .plan .blurb { color: var(--muted); font-size: 0.95rem; min-height: 3.1em; text-wrap: balance; }
-  .plan ul { list-style: none; margin: 14px 0 22px; padding: 0; display: grid; gap: 9px; font-size: 0.93rem; color: var(--ink-2); }
-  .plan li { display: flex; gap: 9px; align-items: flex-start; }
-  .plan li .ic { color: var(--green-600); margin-top: 3px; width: 1.1em; height: 1.1em; stroke-width: 2.6; }
-  .plan .btn { margin-top: auto; }
-  .plan.featured { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(160deg, var(--navy-500), var(--green-500)) border-box; border: 2px solid transparent; box-shadow: var(--shadow-md); }
-  .plan .ribbon { position: absolute; top: -13px; left: 22px; background: var(--green-500); color: var(--green-950); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; }
-  .plan .price { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 6px; }
-  .plan .price b { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .plan .price span { color: var(--muted); font-weight: 600; }
-  .plans-note { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0.98rem; text-wrap: balance; }
-
-  /* ---------- FAQ ---------- */
-  .faq { max-width: 820px; margin-inline: auto; display: grid; gap: 12px; }
-  details { background: #fff; border: 1px solid var(--line); border-radius: 16px; transition: box-shadow .2s, border-color .2s; }
-  details[open] { box-shadow: var(--shadow-md); border-color: var(--line-2); }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 24px; font-weight: 700; font-size: 1.07rem; letter-spacing: -0.01em; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 1.6rem; line-height: 1; color: var(--navy-600); font-weight: 400; transition: transform .2s; flex: none; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { color: var(--muted); padding: 0 56px 22px 24px; }
-
-  /* ---------- mobile bar ---------- */
-  .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: none; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(6, 13, 36, 0.96); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,0.12); }
-  .mobile-bar .btn { width: 100%; }
-  html[data-platform="mobile"] .mobile-bar { display: block; }
-  html[data-platform="mobile"] body { padding-bottom: 76px; }
-
-  /* ---------- breakpoints ---------- */
-  @media (min-width: 700px) {
-    .stats-grid { grid-template-columns: repeat(4, 1fr); }
-    .stat + .stat { border-left: 1px solid var(--line); }
-    .bento { grid-template-columns: repeat(2, 1fr); }
-    .bcard.wide { grid-column: span 2; }
-    .steps { grid-template-columns: repeat(3, 1fr); }
-    .plans { grid-template-columns: 1fr; }
-  }
-  @media (min-width: 1000px) {
-    .bento { grid-template-columns: repeat(6, 1fr); }
-    .bcard { grid-column: span 2; }
-    .bcard.wide { grid-column: span 4; }
-    .bcard.half { grid-column: span 3; }
-    .split { grid-template-columns: 1fr 1fr; gap: 84px; }
-    .split.reverse .split-media { order: -1; }
-    .plans { grid-template-columns: 1fr; }
-    .bcard.wide .shot-crop { aspect-ratio: 16 / 7.4; }
-  }
-  @media (min-width: 1260px) {
-    .float { display: flex; }
-  }
-  @media (max-width: 720px) {
-    .hero-inner { padding-top: 48px; }
-    .hero-shot { margin: 44px auto -70px; }
-    .stats { padding-top: 120px; }
-    .window-bar span { display: none; }
-    details p { padding-right: 24px; }
-  }
-
-  /* ---------- Hira Cloud ---------- */
-  .cloud-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-  .cloud-points { display: grid; gap: 16px; margin: 28px 0 30px; padding: 0; list-style: none; }
-  .cloud-points li { display: flex; gap: 14px; align-items: flex-start; }
-  .cloud-points .ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--navy-100); color: var(--navy-600); }
-  .cloud-points .ico .ic { width: 22px; height: 22px; }
-  .cloud-points b { display: block; font-size: 1.05rem; letter-spacing: -0.01em; }
-  .cloud-points span { color: var(--muted); font-size: 0.97rem; }
-  .cloud-steps { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 26px; padding: 0; list-style: none; counter-reset: st; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
-  .cloud-steps li { counter-increment: st; display: flex; align-items: center; gap: 8px; }
-  .cloud-steps li::before { content: counter(st); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--green-500); color: var(--green-950); font-weight: 800; font-size: 0.82rem; }
-  .cloud-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .cloud-fine { margin-top: 14px; color: var(--muted); font-size: 0.88rem; }
-  .phone-stage { display: grid; place-items: center; position: relative; }
-  .phone-stage::before { content: ""; position: absolute; inset: 6% 8%; filter: blur(50px); background: radial-gradient(60% 55% at 50% 45%, rgba(74, 222, 128, 0.30), rgba(59, 100, 220, 0.32) 60%, transparent 78%); z-index: 0; }
-  .ph-top { background: linear-gradient(180deg, #1e3a8a, #16296b); color: #fff; padding: 16px 14px 12px; }
-  .ph-top b { display: block; font-size: 14px; }
-  .ph-top small { display: flex; align-items: center; gap: 5px; opacity: 0.85; margin-top: 2px; }
-  .ph-top small i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; }
-  .ph-body { padding: 10px; display: grid; gap: 8px; }
-  .ph-hero { background: linear-gradient(135deg, #1e3a8a, #2b4fb8); color: #fff; border-radius: 14px; padding: 12px; }
-  .ph-hero small { opacity: 0.85; }
-  .ph-hero b { display: block; font-size: 24px; margin: 2px 0; letter-spacing: -0.02em; }
-  .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .ph-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 8px 9px; }
-  .ph-card small { display: block; color: #64748b; font-weight: 600; font-size: 10px; }
-  .ph-card b { font-size: 14px; }
-  .ph-card.warn b { color: #b45309; }
-  .ph-bars { background: #fff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 9px; display: flex; align-items: flex-end; gap: 4px; height: 74px; }
-  .ph-bars i { flex: 1; background: #93b4f5; border-radius: 3px 3px 0 0; display: block; }
-  .ph-bars i.t { background: #1e3a8a; }
-  .ph-nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e2e8f0; background: #fff; text-align: center; padding: 7px 0 9px; font-size: 10px; font-weight: 700; color: #64748b; }
-  .ph-nav .on { color: #1e3a8a; }
-  .plans.two { max-width: 920px; grid-template-columns: 1fr 1fr; }
-  @media (max-width: 860px) { .cloud-wrap { grid-template-columns: 1fr; gap: 36px; } .plans.two { grid-template-columns: 1fr; max-width: 440px; } }
-  .btn-outline { background: #fff; color: var(--navy-700); border: 1.5px solid var(--navy-200, #c7d4f5); }
-  .btn-outline:hover { background: var(--navy-100); }
-
-  .smart-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .smart-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--shadow-sm); }
-  .smart-card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -0.015em; }
-  .smart-card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
-  @media (max-width: 900px) { .smart-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .smart-grid { grid-template-columns: 1fr; } }
-
-  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 960px; margin: 0 auto; }
-  .dl-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
-  .dl-card h3 { margin: 4px 0 0; font-size: 1.3rem; letter-spacing: -0.02em; }
-  .dl-card p { margin: 0; color: var(--muted); }
-  .dl-ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--navy-100); color: var(--navy-600); font-weight: 800; }
-  .dl-card .btn { align-self: flex-start; margin-top: 8px; }
-  .dl-apk { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .dl-qr { border: 1px solid var(--line); border-radius: 12px; padding: 4px; background: #fff; }
-  .dl-fine { font-size: 0.88rem; }
-  @media (max-width: 760px) { .dl-grid { grid-template-columns: 1fr; } .dl-qr { display: none; } }
-  .phone-screen.is-live { background: #f4f6fa; color: #0f172a; font-size: 12px; }
-</style>
-<link rel="stylesheet" href="assets/phone.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="dn" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></symbol></svg>
+<div class="sheet" id="top">
 
-<div class="announce">
-  <b>New in 2.14</b> — make a full bill without touching the mouse, with shortcut keys you can change yourself. <a href="#keyboard">See how</a>
-</div>
-
-<header class="nav">
-  <div class="container">
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="Hira Pharmacy home"><img src="assets/logo.png" alt="" width="34" height="34"> Hira Pharmacy</a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#download">Download</a>
-        <a href="mobile/">Phone app</a>
-        <a href="#features">Features</a>
-        <a href="#cloud">Cloud</a>
-        <a href="#screens">Screens</a>
-        <a href="#compare">Compare</a>
-        <a href="#plans">Plans</a>
-        <a href="#faq">FAQ</a>
-        <a href="releases.html">Releases</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-ghost js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="btn btn-primary" data-download href="https://nayahiradigital.store/download/" rel="noopener">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span class="dl-label">Download</span>
-        </a>
-        <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav class="nav-menu" id="nav-menu" aria-label="Sections (mobile)">
-      <a href="#download">Download</a>
-      <a href="mobile/">Phone app (Android)</a>
-      <a href="#features">Features</a>
-      <a href="#cloud">Cloud</a>
-      <a href="#screens">Screens</a>
-      <a href="#compare">Compare</a>
-      <a href="#plans">Plans</a>
-      <a href="#faq">FAQ</a>
-      <a href="releases.html">Release notes</a>
-    </nav>
-  </div>
-</header>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/v3/brand-icon.svg" alt="" width="36" height="36">Hira Pharmacy</a>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#new">New</a><a href="#try">Try it</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#cloud">Phone app</a><a href="#compare">Why Hira</a><a href="#plans">Price</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn dark js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp<span>&nbsp;us</span></a>
+  <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
 
 <main id="main">
-
-<section class="hero" id="top">
-  <div class="container hero-inner">
-    <a class="pill-new" href="releases.html"><b>New</b> Version 2.16.0 — easy purchase entry and your margin while selling <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:1em;height:1em"><path d="m9 6 6 6-6 6"/></svg></a>
-    <h1>Run your whole pharmacy from one <span class="grad">fast, offline app.</span></h1>
-    <p class="lede">Billing, stock, expiry alerts, suppliers and reports, all on your own Windows PC. No internet needed, and your data stays in your shop.</p>
-
-    <div class="cta-row">
-      <a class="btn btn-primary btn-lg" data-download href="https://nayahiradigital.store/download/" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span class="dl-label">Download for Windows</span>
-      </a>
-      <a class="btn btn-ghost btn-lg" href="trial/" style="border-color:#86efac;color:#bbf7d0">Try free for 3 days</a>
-      <a class="btn btn-ghost btn-lg js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg> Get your license on WhatsApp
-      </a>
+<div class="hero">
+  <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+  <div class="wrap">
+    <a class="era" href="#new"><b>New</b> The new era of Hira Pharmacy software · 2.17</a>
+    <h1>Poori pharmacy, ek software.<br>Internet ke baghair.</h1>
+    <p class="lead">Hira Pharmacy handles billing, stock, expiry, udhaar and reports on your own Windows PC, even when the internet is down.</p>
+    <div class="cta">
+      <a class="btn go" data-download href="https://nayahiradigital.store/download/" rel="noopener"><svg class="i"><use href="#dn"/></svg><span class="dl-label">Download for Windows</span></a>
+      <a class="btn line" href="trial/">Try free for 3 days</a>
     </div>
-    <p class="hero-meta"><strong>Version 2.16.0</strong> · Windows 10 / 11 (64-bit) · 86 MB · Free to download</p>
-    <p class="hero-meta">A license key activates the software after you install it.</p>
-    <p class="mobile-note">Hira Pharmacy installs on a Windows PC. Tap the button to send yourself the download link.</p>
-    <p class="nonwin-note">Heads up: Hira Pharmacy is a Windows application and won't run on this device.</p>
-
-    <ul class="trust">
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Works 100% offline</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Your data stays on your PC</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Automatic daily backup</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Built for Pakistan's pharmacies</li>
-    </ul>
-
-    <div class="hero-shot">
-      <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i><span>Hira Pharmacy — Dashboard</span></div>
-        <img src="assets/dashboard.png?v=300" width="1905" height="974" alt="Hira Pharmacy dashboard showing today's sales, profit, bills, stock value, low-stock and near-expiry alerts" fetchpriority="high">
-      </div>
-      <div class="float float-a" aria-hidden="true">
-        <span class="dot"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <span><b>Calpol Syrup 60ml</b><span class="sub">Expires in 20 days</span></span>
-      </div>
-      <div class="float float-b" aria-hidden="true">
-        <span class="dot"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-        <span><b>Short List +1</b><span class="sub">Zinnat 500mg · asked 2×</span></span>
-      </div>
-      <div class="float float-c" aria-hidden="true">
-        <img src="assets/receipt.png?v=300" width="377" height="880" alt="" loading="lazy">
-      </div>
+    <p class="offer"><b>Rs. 5,000</b> lifetime licence · <b>3 din free</b> trial</p>
+    <p class="small">Version 2.17.0 for Windows 10 and 11 (64-bit), 87 MB</p>
+    <p class="small only-m">Hira Pharmacy installs on a Windows PC. Tap the green button to send yourself the link.</p>
+    <div class="stage">
+      <span class="chip" style="--k:#16a34a;left:3%;top:-30px">Fast billing</span>
+      <span class="chip" style="--k:#d97706;right:3%;top:-30px">Expiry alerts</span>
+      <span class="chip side" style="--k:#2563eb;left:-112px;top:46%">Udhaar khata</span>
+      <span class="chip side" style="--k:#7c3aed;right:-112px;top:46%">Daily backup</span>
+      <div class="glass"><img src="assets/v4/dashboard.webp" width="1920" height="1020" alt="Hira Pharmacy dashboard with today's sales, profit, stock value and expiry alerts" fetchpriority="high"></div>
     </div>
   </div>
-</section>
-
-<section class="stats" aria-label="Hira Pharmacy at a glance">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat reveal"><div class="stat-num">10,833</div><div class="stat-label">Pakistani medicine names built in</div></div>
-      <div class="stat reveal"><div class="stat-num">100%</div><div class="stat-label">offline, no internet needed</div></div>
-      <div class="stat reveal"><div class="stat-num">80mm + A4</div><div class="stat-label">receipts, printed in one click</div></div>
-      <div class="stat reveal"><div class="stat-num">Daily</div><div class="stat-label">automatic backup, last 7 kept</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="download">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">Downloads</div>
-      <h2>Get Hira on your computer and your phone.</h2>
-      <p>The software runs on the shop's Windows PC. The Hira Live app shows your shop on your Android phone.</p>
-    </div>
-    <div class="dl-grid">
-      <div class="dl-card reveal">
-        <div class="dl-ico">PC</div>
-        <h3>Hira Pharmacy for Windows</h3>
-        <p>Version 2.16.0 &middot; Windows 10 / 11 (64-bit) &middot; 86 MB. A license key activates it after you install.</p>
-        <a class="btn btn-primary btn-lg" data-download href="https://nayahiradigital.store/download/" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg> <span class="dl-label">Download for Windows</span></a>
-        <p class="dl-fine">Updating? Install over your old version. Your data stays.</p>
-      </div>
-      <div class="dl-card reveal">
-        <div class="dl-ico">App</div>
-        <h3>Hira Live for Android</h3>
-        <p>See today's sales, profit, cash, stock and expiry on your phone. Needs Hira Cloud (1-day free trial inside Hira). Android 7 or newer.</p>
-        <div class="dl-apk">
-          <a class="btn btn-primary btn-lg" href="https://nayahiradigital.store/app/" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg> Download APK</a>
-          <img class="dl-qr" src="assets/qr-hira-live.png" width="132" height="132" alt="QR code: scan with your phone camera to download Hira Live" loading="lazy">
-        </div>
-        <p class="dl-fine">On your phone, tap the button or scan the code. If Android asks, allow installing from this source.</p>
-      </div>
-      <div class="dl-card reveal" style="grid-column:1/-1">
-        <div class="dl-ico">New</div>
-        <h3>Hira Pharmacy for Android <span class="chip chip-ok" style="vertical-align:middle">Beta</span></h3>
-        <p>No computer? Run the whole pharmacy on your phone: billing, stock, expiry alerts, suppliers and reports, offline, with backup to your Google Drive.</p>
-        <div class="dl-apk">
-          <a class="btn btn-primary btn-lg" href="mobile/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg> See the phone app</a>
-          <a class="btn btn-outline btn-lg" href="mobile/get/" rel="noopener">Download APK</a>
-        </div>
-        <p class="dl-fine">Android 7 or newer &middot; 1.1 MB. Different from Hira Live, which only shows a Windows shop on your phone.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft" id="keyboard">
-  <style>.kb { font: inherit; font-weight: 800; background: var(--navy-100); color: var(--navy-700); border-radius: 8px; padding: 3px 10px; border: 1px solid var(--navy-200); }</style>
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">New in 2.14</div>
-      <h2>A full bill without touching the mouse.</h2>
-      <p>Every key is written beside its button on the Sales screen. Prefer other keys? Change them in Settings &rarr; Keyboard Shortcuts.</p>
-    </div>
-    <div class="smart-grid">
-      <div class="smart-card reveal"><h3><kbd class="kb">↑ ↓ then Enter</kbd></h3><p>Choose a medicine and add it. The cursor moves to the quantity.</p></div>
-      <div class="smart-card reveal"><h3><kbd class="kb">3*panadol</kbd></h3><p>Add three at once.</p></div>
-      <div class="smart-card reveal"><h3><kbd class="kb">T / S / P</kbd></h3><p>Sell by tablet, strip or pack.</p></div>
-      <div class="smart-card reveal"><h3><kbd class="kb">F4 · F8 · F9</kbd></h3><p>Customer, Cash or Udhaar, bill discount.</p></div>
-      <div class="smart-card reveal"><h3><kbd class="kb">F10</kbd></h3><p>Type the cash received and see the change in large figures.</p></div>
-      <div class="smart-card reveal"><h3><kbd class="kb">Ctrl+Enter</kbd></h3><p>Save and print. The cursor is ready for the next customer.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="features">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">Features</div>
-      <h2>Everything a counter needs, nothing it doesn't.</h2>
-      <p>Built around the daily routine of a pharmacy, from the first sale of the morning to the last backup of the night.</p>
-    </div>
-
-    <div class="bento">
-      <article class="bcard wide reveal">
-        <h3>Billing that keeps up with the counter</h3>
-        <p>Search or scan a barcode, press Enter, and the medicine is in the cart. Change a price, add a discount or delivery, then Save &amp; Print. The total and the button are always in view.</p>
-        <div class="bvis"><div class="shot-crop"><img src="assets/sales.png?v=300" width="1905" height="974" loading="lazy" alt="The Sales screen with a cart of three medicines, a delivery option and a Save and Print button"></div></div>
-      </article>
-
-      <article class="bcard reveal">
-        <h3>Never lose money to expiry</h3>
-        <p>Expired, near-expiry and low-stock medicines are flagged on your dashboard every day.</p>
-        <div class="bvis"><div class="mini">
-          <div class="mrow"><span><b>Flagyl 400mg</b><small>Batch FL-2407</small></span><span class="chip chip-bad">Expired</span></div>
-          <div class="mrow"><span><b>Calpol Syrup 60ml</b><small>Batch CP-2404</small></span><span class="chip chip-warn">20 days left</span></div>
-          <div class="mrow"><span><b>Rigix 10mg</b><small>Batch RG-2419</small></span><span class="chip chip-bad">Expired</span></div>
-          <div class="mrow"><span><b>Panadol CF</b><small>Minimum 20</small></span><span class="chip chip-warn">3 left</span></div>
-          <div class="mrow"><span><b>Brufen 400mg</b><small>Batch BR-2403</small></span><span class="chip chip-ok">OK</span></div>
-        </div></div>
-      </article>
-
-      <article class="bcard reveal">
-        <h3>Sell by the strip or tablet <span class="tag-new">New</span></h3>
-        <p>Set tablets per pack once. The cart sells a pack, a strip or single tablets, and stock counts it right.</p>
-        <div class="bvis"><div class="mini">
-          <div><div class="mseg"><span>Pack</span><span class="on">Strip</span><span>Tablet</span></div></div>
-          <div class="prices">
-            <div class="price-tile"><small>Pack</small><b>Rs. 300</b></div>
-            <div class="price-tile"><small>Strip</small><b>Rs. 30</b></div>
-            <div class="price-tile"><small>Tablet</small><b>Rs. 3</b></div>
-          </div>
-          <div class="mrow"><span>In stock</span><b>4 packs + 85 tablets</b></div>
-        </div></div>
-      </article>
-
-      <article class="bcard reveal">
-        <h3>Short List <span class="tag-new">New</span></h3>
-        <p>Note what customers asked for that you don't have. Print it for your distributor or copy it to WhatsApp.</p>
-        <div class="bvis"><div class="mini">
-          <div class="mrow"><span><b>Zinnat 500mg</b><small>asked 2× · Ahmed Khan</small></span><span class="chip chip-warn">Pending</span></div>
-          <div class="mrow"><span><b>Augmentin 1g</b><small>5 packs · Al-Noor Traders</small></span><span class="chip chip-info">Ordered</span></div>
-          <div class="mrow"><span><b>Risek 40mg</b><small>2 packs · capsules</small></span><span class="chip chip-ok">Received</span></div>
-        </div></div>
-      </article>
-
-      <article class="bcard reveal">
-        <h3>Import your stock from Excel</h3>
-        <p>Match your columns, preview every row, fix or skip the problem ones, and import the rest. No retyping.</p>
-        <div class="bvis"><div class="mini">
-          <div class="map-row"><code>Item Name</code><span class="arrow">→</span><b>Medicine</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
-          <div class="map-row"><code>Cost</code><span class="arrow">→</span><b>Purchase price</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
-          <div class="map-row"><code>Quantity</code><span class="arrow">→</span><b>Qty</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
-        </div></div>
-      </article>
-
-      <article class="bcard half reveal">
-        <h3>Reports in PDF &amp; Excel</h3>
-        <p>Sales, purchase, profit, expense and top-selling reports. Print them, save a PDF, or open them in Excel with real numbers and dates. Optional GST shows how much you collected.</p>
-        <div class="bvis">
-          <div class="mini"><div class="bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div>
-          <div class="pill-row"><span class="chip chip-info">Print</span><span class="chip chip-info">Save PDF</span><span class="chip chip-info">Save Excel</span></div>
-        </div>
-      </article>
-
-      <article class="bcard half dark reveal">
-        <h3>Offline, private, protected</h3>
-        <p>Your pharmacy's data lives on your own PC, not on a server you don't control.</p>
-        <div class="bvis"><ul class="ticks-mini">
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Works with no internet, even to activate</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Optional PIN lock</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Daily automatic backup, one-click USB backup</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Restore always saves a safety copy first</li>
-        </ul></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft" id="receipts">
-  <div class="container split">
-    <div class="reveal">
-      <div class="kicker">80mm thermal receipts</div>
-      <h2>Receipts your customers can actually read.</h2>
-      <p class="lead">Faint, grey, half-cut receipts make a shop look careless. Hira Pharmacy prints bold and black, and wastes no paper.</p>
-      <ul class="ticks">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Solid black, bold type that stays sharp on thermal paper.</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Two lines per medicine, so long names never break in the middle of a word.</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Delivery charges, discounts and optional GST (with your NTN and STRN) print clearly.</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Choose <b>Auto</b> length to fit the receipt, or your printer's fixed paper size, and pick your printer once.</span></li>
-      </ul>
-    </div>
-    <div class="split-media reveal">
-      <div class="receipt-stage">
-        <img src="assets/receipt.png?v=300" width="377" height="880" loading="lazy" alt="Sample 80mm thermal receipt with shop details, itemised medicines, discounts and total">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="screens">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">See it in action</div>
-      <h2>A screen for every part of the day.</h2>
-      <p>These are real screens from Hira Pharmacy, running on sample data.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Product screens">
-      <button class="tab" role="tab" id="t-sales" aria-selected="true" aria-controls="p-sales">Sales</button>
-      <button class="tab" role="tab" id="t-stock" aria-selected="false" aria-controls="p-stock" tabindex="-1">Stock</button>
-      <button class="tab" role="tab" id="t-shortlist" aria-selected="false" aria-controls="p-shortlist" tabindex="-1">Short List</button>
-      <button class="tab" role="tab" id="t-reports" aria-selected="false" aria-controls="p-reports" tabindex="-1">Reports</button>
-      <button class="tab" role="tab" id="t-backup" aria-selected="false" aria-controls="p-backup" tabindex="-1">Backup</button>
-    </div>
-
-    <div class="tour-stage">
-      <figure class="panel" role="tabpanel" id="p-sales" aria-labelledby="t-sales" style="margin:0">
-        <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Hira Pharmacy — Sales</span></div>
-        <img src="assets/sales.png?v=300" width="1905" height="974" loading="lazy" alt="Sales screen with a cart of three medicines and a Save and Print button"></div>
-        <figcaption>The counter screen: search or scan, adjust the price or discount, add delivery if needed, choose cash or credit, and Save &amp; Print.</figcaption>
-      </figure>
-      <figure class="panel" role="tabpanel" id="p-stock" aria-labelledby="t-stock" hidden style="margin:0">
-        <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Hira Pharmacy — Stock</span></div>
-        <img src="assets/stock.png?v=300" width="1905" height="974" loading="lazy" alt="Stock list with batch, expiry and status columns, including a near-expiry medicine highlighted"></div>
-        <figcaption>Every medicine with its batch, expiry and status at a glance: red for expired, orange for expiring soon, yellow for low stock.</figcaption>
-      </figure>
-      <figure class="panel" role="tabpanel" id="p-shortlist" aria-labelledby="t-shortlist" hidden style="margin:0">
-        <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Hira Pharmacy — Short List</span></div>
-        <img src="assets/shortlist.png?v=300" width="1905" height="974" loading="lazy" alt="Short List of medicines to order, with quantity, customer, distributor and Ordered and Received buttons"></div>
-        <figcaption>Note what customers asked for that you don't have, then print the list for your distributor or copy it to WhatsApp.</figcaption>
-      </figure>
-      <figure class="panel" role="tabpanel" id="p-reports" aria-labelledby="t-reports" hidden style="margin:0">
-        <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Hira Pharmacy — Reports</span></div>
-        <img src="assets/reports.png?v=300" width="1905" height="974" loading="lazy" alt="Sales report with Print, Save PDF and Save Excel buttons"></div>
-        <figcaption>Pick a report and a period, then print it, save a PDF, or export it to Excel.</figcaption>
-      </figure>
-      <figure class="panel" role="tabpanel" id="p-backup" aria-labelledby="t-backup" hidden style="margin:0">
-        <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Hira Pharmacy — Backup</span></div>
-        <img src="assets/backup.png?v=300" width="1905" height="974" loading="lazy" alt="Backup screen with Backup Now, Restore Backup and daily Auto-Backup"></div>
-        <figcaption>Back up in one click, keep daily automatic copies, and restore with a safety net.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft" id="compare">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">Why switch</div>
-      <h2>Built different from everyday pharmacy software.</h2>
-      <p>A lot of pharmacy software sold in Pakistan was designed for a server room, not a shop counter. Hira Pharmacy was built the other way round, for the counter first.</p>
-    </div>
-    <div class="compare-wrap reveal">
-      <table class="compare">
-        <thead>
-          <tr>
-            <th scope="col"></th>
-            <th scope="col">Typical pharmacy software</th>
-            <th scope="col" class="col-hira">Hira Pharmacy<b>Yours</b></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Internet</th>
-            <td class="cell-other" data-label="Typical software">Needed just to open the software, every day</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works 100% offline, with or without internet</td>
-          </tr>
-          <tr>
-            <th scope="row">Pricing</th>
-            <td class="cell-other" data-label="Typical software">Monthly subscription that keeps charging forever</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>One payment of Rs. 5,000 for a lifetime license</td>
-          </tr>
-          <tr>
-            <th scope="row">Your data</th>
-            <td class="cell-other" data-label="Typical software">Stored on someone else's server, out of your hands</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Stays on your own PC, backed up automatically every day</td>
-          </tr>
-          <tr>
-            <th scope="row">Getting started</th>
-            <td class="cell-other" data-label="Typical software">Needs an IT person and takes days to set up</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Import your Excel stock list and start selling the same day</td>
-          </tr>
-          <tr>
-            <th scope="row">Support</th>
-            <td class="cell-other" data-label="Typical software">Call centres, tickets, and waiting on hold</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Direct WhatsApp with the people who built it</td>
-          </tr>
-          <tr>
-            <th scope="row">Updates</th>
-            <td class="cell-other" data-label="Typical software">New features often mean a paid upgrade</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free updates for the life of your license</td>
-          </tr>
-          <tr>
-            <th scope="row">Receipts</th>
-            <td class="cell-other" data-label="Typical software">Generic templates, faint on thermal paper</td>
-            <td class="cell-hira" data-label="Hira Pharmacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Bold 80mm thermal &amp; A4, printed with your own shop details</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="compare-note">"Typical pharmacy software" describes common patterns we hear about from pharmacies switching to Hira Pharmacy, not any specific product.</p>
-  </div>
-</section>
-
-<section class="section" id="how">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">How it works</div>
-      <h2>Up and running in three steps.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <h3>Download and install</h3>
-        <p>Run the installer. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</p>
-      </div>
-      <div class="step reveal">
-        <h3>Activate with your license key</h3>
-        <p>Open Hira Pharmacy and send us the Machine ID it shows, on WhatsApp. We reply with your license key. No internet needed on the PC.</p>
-      </div>
-      <div class="step reveal">
-        <h3>Add your shop and start selling</h3>
-        <p>Enter your shop name, address and logo, import your stock from Excel (or add medicines by hand), and make your first sale.</p>
-      </div>
-    </div>
-    <div class="steps-cta">
-      <a class="btn btn-primary btn-lg" data-download href="https://nayahiradigital.store/download/" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span class="dl-label">Download for Windows</span>
-      </a>
-      <a class="btn btn-outline btn-lg js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">Ask us a question</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft" id="smart">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">New in 2.12</div>
-      <h2>A smarter counter, and a smarter owner.</h2>
-      <p>Less typing at the counter, and clear answers about what to order, what to send back and where your money is stuck.</p>
-    </div>
-    <div class="smart-grid">
-      <article class="smart-card reveal"><h3>New in 2.16.0: Purchase like the bill</h3><p>Type packs and the price of 1 pack, just as the supplier's bill shows. Hira works out tablets and strips, and warns if tablets were typed as packs.</p></article>
-      <article class="smart-card reveal"><h3>New in 2.16.0: Your margin while selling</h3><p>Press Margin to see the cost and your profit on every bill, after discounts. Only you see it; it never prints.</p></article>
-      <article class="smart-card reveal"><h3>New in 2.16.0: Counter Mode</h3><p>Your sales staff see only the Sales screen. Stock, purchases, reports and settings ask for your Admin PIN, and you decide whether staff may give a discount or change a price.</p></article>
-      <article class="smart-card reveal"><h3>New in 2.16.0: Prices stay as typed</h3><p>Arrow keys no longer change a price by a few paisas in the purchase list, and the quantity arrows are back on the Sales cart.</p></article>
-      <article class="smart-card reveal"><h3>New in 2.16.0: Clearer side menu</h3><p>Larger text, more space and easier targets, so the right page is found quickly.</p></article>
-      <article class="smart-card reveal"><h3>21,000 medicines, built in</h3><p>Type a name and the salt, company, pack and MRP from the DRAP price list fill in by themselves. Adding stock takes seconds, not hours.</p></article>
-      <article class="smart-card reveal"><h3>Same-salt alternatives</h3><p>Customer asks for a medicine you do not have? Hira shows what you do have with the same salt and strength, cheapest first. One click adds it to the bill.</p></article>
-      <article class="smart-card reveal"><h3>Insights for the owner</h3><p>What to reorder (with a WhatsApp order for each supplier), what to send back before it expires, what has not sold in 60 days, and your best earners.</p></article>
-      <article class="smart-card reveal"><h3>Daily summary on WhatsApp</h3><p>Every evening the day's sales, profit, cash and udhaar arrive on your phone, even when you are not at the shop.</p></article>
-      <article class="smart-card reveal"><h3>Staff and activity log</h3><p>See who changed a price, deleted a payment or adjusted stock. Add your staff and pick who is working at the counter.</p></article>
-      <article class="smart-card reveal"><h3>One-click updates</h3><p>When a new Hira is ready, a bar appears inside the software. One click updates it and keeps all your data.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="cloud">
-  <div class="container">
-    <div class="cloud-wrap">
-      <div class="reveal">
-        <div class="kicker">New · Hira Cloud</div>
-        <h2>Your pharmacy in your pocket. Your data always safe.</h2>
-        <p style="color:var(--muted);font-size:1.1rem;margin-top:14px">Hira still works fully offline at the counter. Add Hira Cloud and it quietly looks after the rest, in the background.</p>
-        <ul class="cloud-points">
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><div><b>See your shop live on your phone</b><span>Today's sales, profit, cash in hand, low stock and expiry alerts. From home, from the market, anywhere.</span></div></li>
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div><b>Automatic daily backup</b><span>Computer crashed, stolen or damaged by a power surge? Get your whole shop back in minutes on a new computer.</span></div></li>
-          <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Private and encrypted</b><span>Your backups are locked with your own recovery code. Nobody else, including us, can read them.</span></div></li>
-        </ul>
-        <ol class="cloud-steps">
-          <li>Update to 2.16.0</li>
-          <li>Start the free trial in Hira</li>
-          <li>Install Hira Live and link your phone</li>
-        </ol>
-        <div class="cloud-cta">
-          <a class="btn btn-primary btn-lg" href="https://nayahiradigital.store/app/" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg> Download Hira Live (Android)</a>
-          <a class="btn btn-outline btn-lg js-wa" href="https://wa.me/923109888092?text=Hira%20Cloud%20ke%20baare%20ma%20poochna%20hai" target="_blank" rel="noopener">Ask about Hira Cloud</a>
-        </div>
-        <p class="cloud-fine">1-day free trial, no code needed: open Hira → Settings → Cloud. Android 7 or newer. Hira Cloud is a monthly add-on; message us on WhatsApp for the price.</p>
-      </div>
-      <div class="phone-stage reveal" aria-hidden="true">
-        <div class="phone"><div class="phone-screen is-live">
-          <div class="ph-top"><b>Star Pharmacy</b><small><i></i> Live. Updated just now</small></div>
-          <div class="ph-body">
-            <div class="ph-hero"><small>Today's sales</small><b>Rs. 48,250</b><small>&#9650; 12% vs yesterday &middot; 63 bills</small></div>
-            <div class="ph-grid">
-              <div class="ph-card"><small>Profit today</small><b>Rs. 9,310</b></div>
-              <div class="ph-card"><small>Cash in hand</small><b>Rs. 60,676</b></div>
-              <div class="ph-card warn"><small>Low stock</small><b>41 items</b></div>
-              <div class="ph-card warn"><small>Expiring soon</small><b>5 batches</b></div>
-            </div>
-            <div class="ph-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:66%"></i><i class="t" style="height:90%"></i></div>
-          </div>
-          <div class="ph-body" style="padding-top:0"><div class="ph-card"><small>Last bill &middot; 2 minutes ago</small><b>Rs. 1,240</b></div><div class="ph-card"><small>Udhaar to collect</small><b>Rs. 12,500</b></div></div>
-          <div class="ph-nav"><span class="on">Home</span><span>Bills</span><span>Stock</span><span>Expiry</span></div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft" id="plans">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">Plans</div>
-      <h2>One price. Yours for life.</h2>
-      <p>No subscriptions and no hidden charges. Every feature is included.</p>
-    </div>
-    <div class="plans two">
-      <div class="plan featured reveal">
-        <span class="ribbon">Pay once</span>
-        <h3>Lifetime License</h3>
-        <p class="price"><b>Rs. 5,000</b><span>one-time</span></p>
-        <p class="blurb">Pay once. No monthly fees, no renewal, ever.</p>
-        <ul>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> All features included</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Works 100% offline</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> WhatsApp support</li>
-        </ul>
-        <a class="btn btn-primary js-plan" data-plan="Lifetime (Rs. 5,000)" href="https://wa.me/923109888092" target="_blank" rel="noopener">Get it on WhatsApp</a>
-      </div>
-      <div class="plan reveal">
-        <span class="ribbon">Optional add-on</span>
-        <h3>Hira Cloud</h3>
-        <p class="price"><b>Monthly</b><span>1-day free trial</span></p>
-        <p class="blurb">Live shop on your phone and automatic cloud backup.</p>
-        <ul>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Hira Live app for Android</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Encrypted daily cloud backup</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Works alongside your license</li>
-        </ul>
-        <a class="btn btn-outline js-plan" data-plan="Hira Cloud (monthly)" href="https://wa.me/923109888092" target="_blank" rel="noopener">Ask for the price</a>
-      </div>
-    </div>
-    <p class="plans-note">Pay once on WhatsApp and receive your license key. Existing customers keep their current license. Hira Cloud is optional and billed monthly. <a href="trial/">Not sure yet? Try it free for 3 days.</a></p>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="kicker">FAQ</div>
-      <h2>Good questions, straight answers.</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal">
-        <summary>What is Hira Cloud, and do I have to use it?</summary>
-        <p>No, it is optional. Hira Pharmacy works fully offline without it. Hira Cloud adds a live view of your shop on your Android phone and an encrypted daily backup in the cloud. You can try it free for one day from Hira's Settings, then message us on WhatsApp at 0310-9888092 to continue monthly.</p>
-      </details>
-      <details class="reveal">
-        <summary>Can I try it before I buy?</summary>
-        <p>Yes. Download it, press "Start free 3-day trial" on the first screen and use the full software for 3 days. No card and no code. You need internet once to start. After 3 days, choose a plan to continue; your data is never deleted. <a href="trial/">See the trial page.</a></p>
-      </details>
-      <details class="reveal">
-        <summary>Do I need internet to use it?</summary>
-        <p>No. Hira Pharmacy runs entirely on your PC and keeps your data there. Even activation works offline: you send us a Machine ID, and we send back a license key.</p>
-      </details>
-      <details class="reveal">
-        <summary>Is the download really free? What does the license cost?</summary>
-        <p>Downloading and installing is free. A license key activates the software for your shop. Message us on WhatsApp at 0310-9888092 for pricing and to get your key.</p>
-      </details>
-      <details class="reveal">
-        <summary>Does it run on Windows 7, or on 32-bit Windows?</summary>
-        <p>No. Hira Pharmacy needs a 64-bit Windows 10 or Windows 11 PC. If your PC is older, a Windows 10 (64-bit) install is usually possible on the same hardware. Ask us on WhatsApp and we'll help you check.</p>
-      </details>
-      <details class="reveal">
-        <summary>Windows or my antivirus warns about the installer. Is it safe?</summary>
-        <p>New software from a small publisher can be flagged until it builds a reputation, and the installer is not yet signed with a paid publisher certificate. For "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. If your antivirus quarantines it, restore the file and allow it, then run it again. If you'd like reassurance first, call or message us and we'll walk you through it.</p>
-      </details>
-      <details class="reveal">
-        <summary>Can I bring in the stock list I already have?</summary>
-        <p>Yes. Import from Excel lets you match your columns, preview each row, correct or skip problem rows, and import the rest. A sample template is built in if you'd like to start from one.</p>
-      </details>
-      <details class="reveal">
-        <summary>Can I sell by the strip or by single tablets?</summary>
-        <p>Yes. Set tablets per pack (and per strip) on a medicine. In the Sales cart you then choose Pack, Strip or Tablet, the price is worked out from the pack price, and your stock stays correct.</p>
-      </details>
-      <details class="reveal">
-        <summary>Can I add my NTN, STRN and charge GST?</summary>
-        <p>Yes, and it is optional. Add your NTN and STRN in Settings and they print on every receipt. If your shop is registered for sales tax you can turn GST on, enter your own rate, and choose whether it applies to every item or only the medicines you mark. Please confirm the rate and the items with your tax adviser. Hira Pharmacy does not connect to FBR.</p>
-      </details>
-      <details class="reveal">
-        <summary>Which printers does it work with?</summary>
-        <p>Any printer that has a Windows driver. Use A4 invoices for regular printers, or 80mm receipts for thermal printers. Choose your printer once on the print screen and it remembers.</p>
-      </details>
-      <details class="reveal">
-        <summary>Is my data safe?</summary>
-        <p>Your data lives on your own PC. A backup is made automatically every day (the last 7 are kept), you can back up to a USB drive in one click, and restoring always makes a safety copy of your current data first.</p>
-      </details>
-      <details class="reveal">
-        <summary>What do I need to run it?</summary>
-        <p>A Windows 10 or Windows 11 PC (64-bit). The download is about 86 MB. For anything else, such as using it on more than one computer, just ask us on WhatsApp.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="container final-inner reveal">
-    <h2>Try Hira Pharmacy on your own counter.</h2>
-    <p>Download it now, set it up in minutes, and message us on WhatsApp whenever you need a hand.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary btn-lg" data-download href="https://nayahiradigital.store/download/" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span class="dl-label">Download for Windows</span>
-      </a>
-      <a class="btn btn-ghost btn-lg js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp 0310-9888092</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34" loading="lazy"> Hira Pharmacy</a>
-        <p>Offline pharmacy management software for Windows, built for Pakistan's pharmacies.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Product</h4>
-        <a href="#features">Features</a>
-        <a href="#screens">Screens</a>
-        <a href="#compare">Compare</a>
-        <a href="#plans">Plans</a>
-      </div>
-      <div class="foot-col">
-        <h4>Resources</h4>
-        <a href="mobile/">Phone app (Android)</a>
-        <a href="releases.html">Release notes</a>
-        <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
-        <a data-download href="https://nayahiradigital.store/download/" rel="noopener">Download</a>
-      </div>
-      <div class="foot-col">
-        <h4>Contact</h4>
-        <a class="js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp 0310-9888092</a>
-        <a href="tel:+923109888092">Call 0310-9888092</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year">2026</span> Hira Technologies · Version 2.16.0</span>
-      <span>Made in Pakistan · Support on <a class="js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp</a></span>
-    </div>
-  </div>
-</footer>
-
-<div class="mobile-bar">
-  <a class="btn btn-primary js-wa-share" href="#">Send the download link to my PC</a>
 </div>
 
-<dialog id="dl-dialog" aria-labelledby="dlg-title">
-  <div class="dlg-head">
-    <div class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
-    <h2 id="dlg-title">Your download is starting</h2>
-    <p>Hira-Pharmacy-Setup.exe (86 MB). If nothing happens, <a href="https://nayahiradigital.store/download/" rel="noopener">download it again</a>.</p>
-  </div>
-  <div class="dlg-body">
-    <ol>
-      <li>Open the file when it finishes downloading and follow the installer.</li>
-      <li>If Windows warns about an unknown publisher, click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>Open Hira Pharmacy and send us the <b>Machine ID</b> it shows on WhatsApp to get your license key.</li>
-    </ol>
-    <div class="dlg-actions">
-      <a class="btn btn-primary js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">Message us on WhatsApp</a>
-      <button class="btn btn-outline" type="button" id="dlg-close">Close</button>
+<div class="wrap works">
+  <p>Works with what your shop already has</p>
+  <ul><li>Windows 10 / 11</li><li>80mm thermal</li><li>A4 printer</li><li>Barcode scanner</li><li>Excel stock list</li></ul>
+</div>
+
+<section class="sec wrap" id="new">
+  <div class="head"><h2>Naya daur: what is new in 2.17</h2><p>Free for every licence holder. Hira offers the update itself.</p></div>
+  <ul class="fresh">
+    <li><span>01</span><h3>Naya bill, premium andaz</h3><p>A clear 80mm receipt with care notes in Urdu and a code that opens WhatsApp to order again. A new A4 invoice too.</p></li>
+    <li><span>02</span><h3>Supplier discount, aap ki bachat</h3><p>Type the supplier&#39;s % on the purchase. Stock shows what each pack saves you.</p></li>
+    <li><span>03</span><h3>Expired dawai bill mein nahi</h3><p>An expired medicine cannot be billed, and nothing is sold above its MRP.</p></li>
+    <li><span>04</span><h3>Goli ke hisab se, turant</h3><p>A loose medicine goes on the bill as one tablet. Pack or strip is one click.</p></li>
+    <li><span>05</span><h3>Backup aap ki Google Drive par</h3><p>Sign in with Gmail once and backups go up by themselves. Hira sees only its own files.</p></li>
+    <li><span>06</span><h3>Bonus, bill number aur hold</h3><p>Enter free boxes and the supplier&#39;s bill number. Hold a bill and take the next customer.</p></li>
+  </ul>
+</section>
+
+<section class="story" id="story"><div class="pin"><canvas aria-hidden="true"></canvas><div class="wrap">
+  <h2>What happens at your counter</h2>
+  <ol>
+    <li class="now"><h3>It starts with a tablet</h3><p>Sell a full pack, a strip or a single tablet. Hira works out the price and the stock.</p></li>
+    <li><h3>Scan the box</h3><p>Your barcode scanner finds the medicine, with its price, batch and expiry.</p></li>
+    <li><h3>Print the bill</h3><p>Stock goes down, profit is worked out, and the customer gets a clear receipt.</p></li>
+    <li><h3>Keep it safe</h3><p>Your data stays on your PC, and backups go to your own Google Drive.</p></li>
+  </ol>
+  <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div></div></section>
+
+<section class="sec wrap" id="try" hidden>
+  <div class="head"><h2>Make a bill right here</h2><p>A small copy of the Hira counter with sample medicines. Type a name or scan a box, then print.</p></div>
+  <div class="till" id="till">
+    <div class="till-top"><span id="state"></span><button type="button" id="play">Play the demo</button></div>
+    <div class="till-in">
+      <div class="pane">
+        <input class="find" id="find" type="text" autocomplete="off" spellcheck="false" aria-label="Search medicine" placeholder="Try panadol or 3*ors">
+        <p class="keys"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> choose, <kbd>Enter</kbd> add, <kbd>3*name</kbd> adds three</p>
+        <div class="hits" id="hits"></div>
+      </div>
+      <div class="pane cart" id="cart">
+        <div class="cart-h"><span>Cart</span><i class="tag blu" id="n">0 items</i></div>
+        <div id="items"></div>
+        <p class="empty" id="empty">The cart is empty. Search a medicine, or click one from the list.</p>
+        <div class="pay"><span>Grand total<strong id="tot">Rs. 0</strong></span><button class="btn go" type="button" id="print" disabled>Save &amp; Print <kbd>Ctrl+Enter</kbd></button></div>
+        <div class="slip" id="slip" hidden><div class="slot"></div><div class="roll"><div class="bill" id="bill"></div></div><button class="btn dark" type="button" id="again">New bill</button></div>
+      </div>
     </div>
   </div>
-</dialog>
+</section>
+
+<section class="sec wrap" id="features">
+  <div class="head"><h2>Everything the counter needs, and what the owner needs to know</h2><p>From the first sale of the morning to the last backup at night.</p></div>
+  <div class="bento">
+    <article class="tile"><div><h3>A full bill without the mouse</h3><p>Search or scan, press Enter, print. Every key is written on its button and you can change it.</p></div>
+      <div class="mini"><div class="row"><b>Panadol 500mg</b><span>2 strips</span></div><div class="row"><b>Risek 20mg</b><span>1 pack</span></div><div class="row"><span>Save and print</span><kbd>Ctrl + Enter</kbd></div><div class="total">Total <b>Rs. 464</b></div></div></article>
+    <article class="tile"><div><h3>No more losses to expiry</h3><p>Expired, near-expiry and low-stock medicines are flagged. An expired medicine cannot be sold.</p></div>
+      <div class="mini"><div class="row"><span><b>Flagyl 400mg</b><small>Batch FL-2407</small></span><i class="tag red">Expired</i></div><div class="row"><span><b>Calpol Syrup 60ml</b><small>Batch CP-2404</small></span><i class="tag amb">18 days left</i></div><div class="row"><span><b>Ponstan 250mg</b><small>Minimum 12</small></span><i class="tag amb">5 left</i></div></div></article>
+    <article class="tile tall"><div><h3>A bill customers can read</h3><p>Bold black 80mm receipts with care notes in Urdu and a WhatsApp code to order again. A4 invoices too.</p></div>
+      <div class="paper"><img src="assets/v4/receipt.webp" width="600" height="1692" loading="lazy" alt="Sample 80mm receipt with medicines, total and Urdu care notes"></div></article>
+    <article class="tile wide"><div><h3>Backup to your own Google Drive</h3><p>Sign in with Gmail once. Backups then go up by themselves, free, and Hira can see only the files it made.</p></div>
+      <div class="mini"><div class="row"><b>Google Drive</b><i class="tag grn">Connected</i></div><div class="row"><span>Automatic backup</span><i class="tag blu">Every few hours</i></div><div class="row"><span>Backups kept in Drive</span><b>Newest 30</b></div></div></article>
+  </div>
+  <ul class="more">
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM9.500 6v12M14.500 6v12"/></svg><h3>Pack, strip or tablet</h3><p>Set the pack size once. Price and stock are worked out for every way you sell.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><h3>21,000+ medicine entries built in</h3><p>Type a name and the salt, company, pack and MRP from the DRAP price list fill in.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg><h3>Same-salt alternatives</h3><p>Out of stock? Hira shows what you do have with the same salt, cheapest first.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><h3>Purchase like the bill</h3><p>Enter packs, bonus and the supplier's bill number. Nothing is sold above its MRP.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 8 0v3M5 11h14v10H5z"/></svg><h3>Counter Mode for staff</h3><p>Staff see only Sales. Stock, reports and settings ask for your Admin PIN.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M12 16V5M18 16V9"/></svg><h3>Your margin while selling</h3><p>See cost and profit on each bill, after discount. It never prints.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M22 11h-6"/></svg><h3>Udhaar with a limit</h3><p>A khata for every customer and supplier, and a warning when a customer crosses the limit.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M9 17v-3a6 6 0 1 1 6 0v3zM10 21h4"/></svg><h3>Smart Advice</h3><p>What to reorder, what to send back before expiry and what is not selling.</p></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><h3>Reports, PDF and Excel</h3><p>Sales, purchase, profit, expenses, cash book and optional GST.</p></li>
+  </ul>
+</section>
+
+<section class="sec wrap">
+  <div class="head"><h2>Why pharmacies choose Hira</h2><p>Made for a shop counter in Pakistan, where the internet goes and customers do not wait.</p></div>
+  <ul class="nums">
+    <li><strong>100%</strong><span>offline at the counter, with your data on your own PC</span></li>
+    <li><strong>21,000</strong><span>medicine entries from the DRAP price list, built in</span></li>
+    <li><strong>Rs. 5,000</strong><span>one time for a lifetime license, with no monthly fee</span></li>
+    <li><strong>3 days</strong><span>free trial of the full software, no card needed</span></li>
+  </ul>
+</section>
+
+<section class="sec wrap" id="how">
+  <div class="head"><h2>Start selling in 3 easy steps</h2><p>You do not need an IT person. We help you on WhatsApp.</p></div>
+  <div class="steps">
+    <div class="scene">
+      <div class="setup show" data-s="1"><img src="assets/v3/brand-icon.svg" alt="" width="64" height="64"><h3>Installing Hira Pharmacy</h3><div class="load"><i></i></div>Almost ready</div>
+      <img data-s="2" src="assets/v3/activation.webp" width="1920" height="1020" loading="lazy" alt="Activation screen with Machine ID, license key and a 3-day trial button">
+      <img data-s="3" src="assets/v4/sales.webp" width="1920" height="1020" loading="lazy" alt="Hira Pharmacy sales screen">
+    </div>
+    <div class="stack">
+      <details name="step" open><summary><span class="n">1</span>Download and install</summary><div class="in">Run the installer on your Windows PC. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.<br><a class="btn go" data-download href="https://nayahiradigital.store/download/" rel="noopener"><span class="dl-label">Download for Windows</span></a></div></details>
+      <details name="step"><summary><span class="n">2</span>Activate, or start the free trial</summary><div class="in">Send us the Machine ID on WhatsApp and we reply with your license key. Or press <b>Start free 3-day trial</b>, which needs internet once.</div></details>
+      <details name="step"><summary><span class="n">3</span>Add your stock and make a sale</summary><div class="in">Enter your shop name and logo, import your stock from Excel or add medicines by hand, and print your first bill.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="screens">
+  <div class="head"><h2>See the real software</h2><p>These are screens from Hira Pharmacy, filled with sample data.</p></div>
+  <div class="tabs" role="tablist" aria-label="Screens">
+    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Sales</button>
+    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Stock</button>
+    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Short List</button>
+    <button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Smart Advice</button>
+    <button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Reports</button>
+    <button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Backup</button>
+  </div>
+  <figure class="shot" id="p1" role="tabpanel" aria-labelledby="t1"><img src="assets/v4/sales.webp" width="1920" height="1020" loading="lazy" alt="Sales screen"><figcaption>Search or scan, change quantity or discount, then save and print.</figcaption></figure>
+  <figure class="shot" id="p2" role="tabpanel" aria-labelledby="t2" hidden><img src="assets/v4/stock.webp" width="1920" height="1020" loading="lazy" alt="Stock screen"><figcaption>Every medicine with its batch, expiry and status.</figcaption></figure>
+  <figure class="shot" id="p3" role="tabpanel" aria-labelledby="t3" hidden><img src="assets/v4/shortlist.webp" width="1920" height="1020" loading="lazy" alt="Short List screen"><figcaption>Note what customers asked for, then send the list to your distributor.</figcaption></figure>
+  <figure class="shot" id="p4" role="tabpanel" aria-labelledby="t4" hidden><img src="assets/v4/insights.webp" width="1920" height="1020" loading="lazy" alt="Smart Advice screen"><figcaption>What to order next, worked out from your own sales.</figcaption></figure>
+  <figure class="shot" id="p5" role="tabpanel" aria-labelledby="t5" hidden><img src="assets/v4/reports.webp" width="1920" height="1020" loading="lazy" alt="Reports screen"><figcaption>Pick a report and a period, then print it or save PDF or Excel.</figcaption></figure>
+  <figure class="shot" id="p6" role="tabpanel" aria-labelledby="t6" hidden><img src="assets/v4/backup.webp" width="1920" height="1020" loading="lazy" alt="Backup screen"><figcaption>Back up in one click, test the backup, and keep a copy in Google Drive.</figcaption></figure>
+</section>
+
+<section class="sec wrap" id="cloud">
+  <div class="cloudy">
+    <div><h2>See your shop on your phone</h2>
+      <ul class="ticks">
+        <li><svg class="i"><use href="#ok"/></svg><span><b>Live from anywhere.</b> Today's sales, profit, cash, low stock and expiry on your Android phone.</span></li>
+        <li><svg class="i"><use href="#ok"/></svg><span><b>Automatic cloud backup.</b> If the computer is lost or damaged, get the shop back on a new one.</span></li>
+        <li><svg class="i"><use href="#ok"/></svg><span><b>Private.</b> Backups are locked with your own recovery code. We cannot read them.</span></li>
+      </ul>
+      <div class="cta"><a class="btn go" href="https://nayahiradigital.store/app/" rel="noopener">Download Hira Live</a><a class="btn line" href="https://wa.me/923109888092?text=Hira%20Cloud%20ke%20baare%20ma%20poochna%20hai" target="_blank" rel="noopener">Ask about Hira Cloud</a></div>
+      <p class="small">Needs Hira Cloud, an optional monthly add-on with a 1-day free trial. Android 7 or newer.</p></div>
+    <div class="phone" role="img" aria-label="Sample view of the Hira Live app with today's sales, profit, cash, low stock and expiry"><div class="ping"></div><b>Shifa Medical Store</b><br>Live, updated just now
+      <div class="big">Today's sales<b id="psale">Rs. 48,250</b><span id="pbills">63 bills</span><div class="spark"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:82%"></i><i style="height:52%"></i></div></div>
+      <div class="row"><span>Profit today</span><b id="pprofit">Rs. 9,310</b></div><div class="row"><span>Cash in hand</span><b id="pcash">Rs. 60,676</b></div><div class="row"><span>Low stock</span><i class="tag amb">41 items</i></div><div class="row"><span>Expiring soon</span><i class="tag red">5 batches</i></div><p class="fine">Sample figures</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="compare">
+  <div class="head"><h2>Built for the counter first</h2></div>
+  <div class="tbl"><table><thead><tr><th></th><th>Typical pharmacy software</th><th>Hira Pharmacy</th></tr></thead><tbody>
+    <tr><th>Internet</th><td data-l="Typical software">Needed just to open the software</td><td data-l="Hira Pharmacy">Works fully offline</td></tr>
+    <tr><th>Price</th><td data-l="Typical software">A monthly subscription</td><td data-l="Hira Pharmacy">Rs. 5,000 once, for life</td></tr>
+    <tr><th>Your data</th><td data-l="Typical software">On someone else's server</td><td data-l="Hira Pharmacy">On your own PC, backed up every day</td></tr>
+    <tr><th>Getting started</th><td data-l="Typical software">Days of setup with an IT person</td><td data-l="Hira Pharmacy">Import your Excel list and sell the same day</td></tr>
+    <tr><th>Support</th><td data-l="Typical software">Call centres and tickets</td><td data-l="Hira Pharmacy">WhatsApp with the people who built it</td></tr>
+    <tr><th>Updates</th><td data-l="Typical software">Often a paid upgrade</td><td data-l="Hira Pharmacy">Free for the life of your license</td></tr>
+  </tbody></table></div>
+  <p class="note">"Typical" describes common patterns we hear from pharmacies that switch, not any specific product.</p>
+</section>
+
+<section class="sec wrap" id="plans">
+  <div class="head"><h2>Pay once and keep it for life</h2><p>Every feature of the Windows software is included.</p></div>
+  <div class="two">
+    <div class="card hot"><h3>Lifetime License</h3><p class="price">Rs. 5,000 <small>one time</small></p>
+      <ul class="ticks"><li><svg class="i"><use href="#ok"/></svg>All features and free updates</li><li><svg class="i"><use href="#ok"/></svg>Works fully offline</li><li><svg class="i"><use href="#ok"/></svg>Support on WhatsApp</li></ul>
+      <a class="btn go js-plan" data-plan="the Lifetime License" href="https://wa.me/923109888092" target="_blank" rel="noopener">Get it on WhatsApp</a></div>
+    <div class="card"><h3>Hira Cloud (optional)</h3><p class="price">Rs. 1,000 <small>a month</small></p>
+      <ul class="ticks"><li><svg class="i"><use href="#ok"/></svg>Hira Live app for Android</li><li><svg class="i"><use href="#ok"/></svg>Encrypted daily cloud backup</li><li><svg class="i"><use href="#ok"/></svg>1-day free trial inside Hira</li></ul>
+      <a class="btn line js-plan" data-plan="Hira Cloud" href="https://wa.me/923109888092" target="_blank" rel="noopener">Add Hira Cloud</a></div>
+  </div>
+  <div class="save">
+    <div><h3>Paying for software every month?</h3>
+      <label for="fee">Your monthly fee <output id="feeo" for="fee">Rs. 1,500</output></label><input id="fee" type="range" min="300" max="6000" step="100" value="1500">
+      <label for="yrs">For how long <output id="yrso" for="yrs">3 years</output></label><input id="yrs" type="range" min="1" max="10" value="3"></div>
+    <div class="cost"><section><div><span>Monthly software</span><span id="cother">Rs. 54,000</span></div><i id="bother" style="width:100%"></i></section>
+      <section><div><span>Hira lifetime license</span><span>Rs. 5,000</span></div><i class="me" id="bhira" style="width:9.3%"></i></section>
+      <p><span id="savel">You keep</span><strong id="saveo">Rs. 49,000</strong></p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="download">
+  <div class="head"><h2>Get Hira on your PC and phone</h2></div>
+  <div class="three">
+    <div class="card"><h3>Hira Pharmacy for Windows</h3><p>The full software for your shop's PC. Updating? Install over the old version and your data stays.</p><a class="btn go" data-download href="https://nayahiradigital.store/download/" rel="noopener"><span class="dl-label">Download for Windows</span></a></div>
+    <div class="card"><h3>Hira Live for Android</h3><p>Watch your Windows shop from your phone. It needs Hira Cloud.</p><a class="btn line" href="https://nayahiradigital.store/app/" rel="noopener">Download APK</a></div>
+    <div class="card"><h3>Hira Pharmacy for Android (beta)</h3><p>No computer? Run the pharmacy on your phone, offline.</p><a class="btn line" href="mobile/">See the phone app</a></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <div class="head"><h2>Questions shop owners ask</h2></div>
+  <div class="faq">
+    <details><summary>Do I need internet to use it?</summary><p>No. Billing, stock and reports work on your PC without internet. You need it only to start the trial, and for updates, Google Drive backup and Hira Cloud.</p></details>
+    <details><summary>Can I try it before I buy?</summary><p>Yes. Install it and press "Start free 3-day trial". No card and no code. Your data is never deleted when the trial ends. <a href="trial/">See the trial page</a>.</p></details>
+    <details><summary>Is my data safe?</summary><p>It lives on your own PC. Hira makes automatic backups, can copy them to USB or your own Google Drive, and saves a safety copy before any restore.</p></details>
+    <details><summary>Windows warns about the installer. Is it safe?</summary><p>The installer is not yet signed with a paid publisher certificate, so Windows can warn about it. Click More info, then Run anyway. Message us if you would like us to walk you through it.</p></details>
+    <details><summary>Can I bring in my existing stock list?</summary><p>Yes. Import it from Excel, match your columns, preview every row and fix or skip the problem ones.</p></details>
+    <details><summary>Which printers work?</summary><p>Any printer with a Windows driver: 80mm thermal for receipts, or A4 for invoices.</p></details>
+    <details><summary>Can I charge GST?</summary><p>Yes, it is optional. Add your NTN, STRN and rate in Settings. Please confirm the rate with your tax adviser. Hira does not connect to FBR.</p></details>
+    <details><summary>Does it run on Windows 7 or 32-bit Windows?</summary><p>No. It needs 64-bit Windows 10 or 11. Ask us on WhatsApp and we will help you check your PC.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="end"><i class="cloud c1" style="top:60px"></i><i class="cloud c3" style="top:120px"></i><div class="wrap"><h2>Try Hira on your own counter</h2><p>Download it now and message us whenever you need a hand.</p>
+  <div class="cta"><a class="btn go" data-download href="https://nayahiradigital.store/download/" rel="noopener"><span class="dl-label">Download for Windows</span></a><a class="btn line js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp 0310-9888092</a></div></div></div>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="brand" href="#top"><img src="assets/v3/brand-icon.svg" alt="" width="36" height="36">Hira Pharmacy</a><p>Offline pharmacy management software for Windows, made in Pakistan by Hira Technologies.</p></div>
+    <div><h3>Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li><li><a href="#plans">Price</a></li><li><a href="mobile/">Phone app</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="releases.html">Release notes</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a class="js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp 0310-9888092</a></li><li><a href="tel:+923109888092">Call 0310-9888092</a></li><li><a href="tel:+923139980831">Call 0313-9980831</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© <span id="year">2026</span> Hira Technologies</span><span>Version 2.17.0</span></div>
+</div></footer>
+</div>
+
+<div class="stick"><a class="btn go" data-download href="https://nayahiradigital.store/download/" rel="noopener"><span class="dl-label">Download for Windows</span></a><a class="btn dark js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<dialog id="dl" aria-labelledby="dlt"><h2 id="dlt">Your download is starting</h2><p>If nothing happens, <a href="https://nayahiradigital.store/download/" rel="noopener">download it again</a>.</p>
+  <ol><li>Open the file and follow the installer.</li><li>If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</li><li>Send us the <b>Machine ID</b> on WhatsApp to get your license key, or start the free trial.</li></ol>
+  <div class="cta"><a class="btn go js-wa" href="https://wa.me/923109888092" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="btn line" type="button" id="dlx">Close</button></div></dialog>
 
 <script>
 (function () {
-  var PAGE_URL = 'https://nayahiradigital.store/';
-  var WA_NUMBER = '923109888092';
-  var root = document.documentElement;
-  var ua = navigator.userAgent || '';
-  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || !!(navigator.userAgentData && navigator.userAgentData.mobile);
-  var isWindows = /Windows/i.test(ua);
-
-  if (isMobile) root.setAttribute('data-platform', 'mobile');
-  else if (!isWindows) root.setAttribute('data-platform', 'other');
-
-  var waText = encodeURIComponent('Assalam o Alaikum, I downloaded Hira Pharmacy and would like my license key.');
-  document.querySelectorAll('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + waText; });
-  document.querySelectorAll('.js-plan').forEach(function (a) {
-    var plan = a.getAttribute('data-plan');
-    a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like the ' + plan + ' plan for Hira Pharmacy. Please tell me how to pay.');
-  });
-
-  var dialog = document.getElementById('dl-dialog');
-  var canDialog = dialog && typeof dialog.showModal === 'function';
-
-  if (isMobile) {
-    // A phone can't install a Windows app, so the download buttons become "send the link to my PC".
-    var share = 'https://wa.me/?text=' + encodeURIComponent('Hira Pharmacy: offline pharmacy software for Windows. Download on your PC: ' + PAGE_URL);
-    document.querySelectorAll('[data-download]').forEach(function (a) {
-      a.removeAttribute('data-download');
-      a.href = share;
+  var WA = 'https://wa.me/923109888092?text=';
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  all('.js-wa').forEach(function (a) { a.href = WA + encodeURIComponent('Assalam o Alaikum, I would like to know about Hira Pharmacy.'); });
+  all('.js-plan').forEach(function (a) { a.href = WA + encodeURIComponent('Assalam o Alaikum, I would like ' + a.dataset.plan + ' for Hira Pharmacy. Please tell me how to pay.'); });
+  var dl = document.getElementById('dl');
+  if (phone) {
+    // a phone cannot install the Windows app, so these buttons share the link instead
+    document.documentElement.setAttribute('data-platform', 'mobile');
+    all('[data-download]').forEach(function (a) {
+      a.href = 'https://wa.me/?text=' + encodeURIComponent('Hira Pharmacy for Windows. Download on your PC: https://nayahiradigital.store/');
       a.target = '_blank';
-      var label = a.querySelector('.dl-label');
-      if (label) label.textContent = 'Send link to my PC';
+      a.querySelector('.dl-label').textContent = 'Send link to my PC';
+    });
+  } else if (dl.showModal) {
+    all('[data-download]').forEach(function (a) {
+      a.addEventListener('click', function () { setTimeout(function () { if (!dl.open) dl.showModal(); }, 350); });
     });
   }
-  var mobileBar = document.querySelector('.js-wa-share');
-  if (mobileBar) mobileBar.href = 'https://wa.me/?text=' + encodeURIComponent('Hira Pharmacy: offline pharmacy software for Windows. Download on your PC: ' + PAGE_URL);
+  document.getElementById('dlx').onclick = function () { dl.close(); };
+  dl.onclick = function (e) { if (e.target === dl) dl.close(); };
 
-  // The link points straight at the installer, so the browser starts the download by itself.
-  // We only show what to do next.
-  document.querySelectorAll('[data-download]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!canDialog) return;
-      setTimeout(function () { if (!dialog.open) dialog.showModal(); }, 350);
-    });
-  });
-  if (canDialog) {
-    document.getElementById('dlg-close').addEventListener('click', function () { dialog.close(); });
-    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
-  }
+  var menu = document.getElementById('menu'), links = document.getElementById('links');
+  var setMenu = function (open) { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+  menu.onclick = function () { setMenu(!links.classList.contains('open')); };
+  links.onclick = function (e) { if (e.target.tagName === 'A') setMenu(false); };
 
-  // Mobile menu
-  var toggle = document.getElementById('nav-toggle');
-  var menu = document.getElementById('nav-menu');
-  if (toggle && menu) {
-    toggle.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var tabs = all('[role=tab]');
+  var pick = function (t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
     });
-    menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-    });
-  }
-
-  // Tabs
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function select(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-    });
-  }
+  };
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t); });
-    t.addEventListener('keydown', function (e) {
-      var n = null;
-      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (n) { e.preventDefault(); select(n); n.focus(); }
-    });
+    t.onclick = function () { pick(t); };
+    t.onkeydown = function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); }
+    };
   });
-
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Scroll-in animation. Content is only hidden once this script has run, and a timer reveals
-  // everything regardless, so nothing can stay invisible.
-  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    root.classList.add('js');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(function (el) { io.observe(el); });
-    setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 4000);
-  }
 })();
 </script>
+<script src="assets/v3/motion.js?v=3"></script>
+<script src="assets/v4/future.js?v=1"></script>
 </body>
 </html>
