@@ -169,3 +169,15 @@
     };
   }
 })();
+
+/* Hero tour: plays muted on its own while in view; the button starts it again from the top with sound. */
+(function () {
+  var box = document.querySelector('.tour'); if (!box) return;
+  var v = box.querySelector('video'), b = box.querySelector('.hear'), loud = false;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || !('IntersectionObserver' in window);
+  v.controls = false; b.hidden = false;
+  function quiet() { var p = v.play(); if (p) p.catch(function () { v.controls = true; }); }
+  b.addEventListener('click', function () { loud = true; v.loop = false; v.muted = false; v.volume = 1; v.currentTime = 0; v.controls = true; b.hidden = true; box.classList.add('on'); v.play(); v.focus(); });
+  v.addEventListener('ended', function () { loud = false; v.controls = false; box.classList.remove('on'); b.querySelector('span').textContent = 'Watch again'; b.hidden = false; });
+  if (!still) new IntersectionObserver(function (e) { if (loud) return; if (e[0].isIntersecting) { if (!v.ended) quiet(); } else v.pause(); }, { threshold: 0.25 }).observe(v);
+})();

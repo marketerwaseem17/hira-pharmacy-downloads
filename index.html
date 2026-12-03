@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v3/home.css?v=2">
 <link rel="stylesheet" href="assets/v3/motion.css?v=2">
-<link rel="stylesheet" href="assets/v4/future.css?v=3">
+<link rel="stylesheet" href="assets/v4/future.css?v=4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hira Pharmacy — Offline Pharmacy Software for Windows">
 <meta property="og:description" content="Billing, expiry alerts, udhaar, purchases and reports in one offline pharmacy app.">
@@ -55,7 +55,13 @@
       <span class="chip" style="--k:#d97706;right:3%;top:-30px">Expiry alerts</span>
       <span class="chip side" style="--k:#2563eb;left:-112px;top:46%">Udhaar khata</span>
       <span class="chip side" style="--k:#7c3aed;right:-112px;top:46%">Daily backup</span>
-      <div class="glass"><img src="assets/v4/dashboard.webp" width="1920" height="1020" alt="Hira Pharmacy dashboard with today's sales, profit, stock value and expiry alerts" fetchpriority="high"></div>
+      <div class="glass tour">
+        <video width="1920" height="1080" muted loop playsinline controls preload="metadata" poster="assets/v4/tour-poster.webp" aria-label="Hira Pharmacy tour: billing, stock, khata, reports and backup, 1 minute 18 seconds, Urdu voice">
+          <source src="assets/v4/tour-720.mp4" type="video/mp4" media="(max-width:860px)">
+          <source src="assets/v4/tour-1080.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="hear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span>Watch with sound</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -150,7 +156,7 @@
     <div class="scene">
       <div class="setup show" data-s="1"><img src="assets/v3/brand-icon.svg" alt="" width="64" height="64"><h3>Installing Hira Pharmacy</h3><div class="load"><i></i></div>Almost ready</div>
       <img data-s="2" src="assets/v3/activation.webp" width="1920" height="1020" loading="lazy" alt="Activation screen with Machine ID, license key and a 3-day trial button">
-      <img data-s="3" src="assets/v4/sales.webp" width="1920" height="1020" loading="lazy" alt="Hira Pharmacy sales screen">
+      <img data-s="3" src="assets/v3/sales.webp" width="1920" height="1020" loading="lazy" alt="Hira Pharmacy sales screen">
     </div>
     <div class="stack">
       <details name="step" open><summary><span class="n">1</span>Download and install</summary><div class="in">Run the installer on your Windows PC. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.<br><a class="btn go" data-download href="https://nayahiradigital.store/download/" rel="noopener"><span class="dl-label">Download for Windows</span></a></div></details>
@@ -170,12 +176,12 @@
     <button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Reports</button>
     <button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Backup</button>
   </div>
-  <figure class="shot" id="p1" role="tabpanel" aria-labelledby="t1"><img src="assets/v4/sales.webp" width="1920" height="1020" loading="lazy" alt="Sales screen"><figcaption>Search or scan, change quantity or discount, then save and print.</figcaption></figure>
-  <figure class="shot" id="p2" role="tabpanel" aria-labelledby="t2" hidden><img src="assets/v4/stock.webp" width="1920" height="1020" loading="lazy" alt="Stock screen"><figcaption>Every medicine with its batch, expiry and status.</figcaption></figure>
-  <figure class="shot" id="p3" role="tabpanel" aria-labelledby="t3" hidden><img src="assets/v4/shortlist.webp" width="1920" height="1020" loading="lazy" alt="Short List screen"><figcaption>Note what customers asked for, then send the list to your distributor.</figcaption></figure>
-  <figure class="shot" id="p4" role="tabpanel" aria-labelledby="t4" hidden><img src="assets/v4/insights.webp" width="1920" height="1020" loading="lazy" alt="Smart Advice screen"><figcaption>What to order next, worked out from your own sales.</figcaption></figure>
-  <figure class="shot" id="p5" role="tabpanel" aria-labelledby="t5" hidden><img src="assets/v4/reports.webp" width="1920" height="1020" loading="lazy" alt="Reports screen"><figcaption>Pick a report and a period, then print it or save PDF or Excel.</figcaption></figure>
-  <figure class="shot" id="p6" role="tabpanel" aria-labelledby="t6" hidden><img src="assets/v4/backup.webp" width="1920" height="1020" loading="lazy" alt="Backup screen"><figcaption>Back up in one click, test the backup, and keep a copy in Google Drive.</figcaption></figure>
+  <figure class="shot" id="p1" role="tabpanel" aria-labelledby="t1"><img src="assets/v3/sales.webp" width="1920" height="1020" loading="lazy" alt="Sales screen"><figcaption>Search or scan, change quantity or discount, then save and print.</figcaption></figure>
+  <figure class="shot" id="p2" role="tabpanel" aria-labelledby="t2" hidden><img src="assets/v3/stock.webp" width="1920" height="1020" loading="lazy" alt="Stock screen"><figcaption>Every medicine with its batch, expiry and status.</figcaption></figure>
+  <figure class="shot" id="p3" role="tabpanel" aria-labelledby="t3" hidden><img src="assets/v3/shortlist.webp" width="1920" height="1020" loading="lazy" alt="Short List screen"><figcaption>Note what customers asked for, then send the list to your distributor.</figcaption></figure>
+  <figure class="shot" id="p4" role="tabpanel" aria-labelledby="t4" hidden><img src="assets/v3/insights.webp" width="1920" height="1020" loading="lazy" alt="Smart Advice screen"><figcaption>What to order next, worked out from your own sales.</figcaption></figure>
+  <figure class="shot" id="p5" role="tabpanel" aria-labelledby="t5" hidden><img src="assets/v3/reports.webp" width="1920" height="1020" loading="lazy" alt="Reports screen"><figcaption>Pick a report and a period, then print it or save PDF or Excel.</figcaption></figure>
+  <figure class="shot" id="p6" role="tabpanel" aria-labelledby="t6" hidden><img src="assets/v3/backup.webp" width="1920" height="1020" loading="lazy" alt="Backup screen"><figcaption>Back up in one click, test the backup, and keep a copy in Google Drive.</figcaption></figure>
 </section>
 
 <section class="sec wrap" id="cloud">
@@ -320,6 +326,6 @@
 })();
 </script>
 <script src="assets/v3/motion.js?v=3"></script>
-<script src="assets/v4/future.js?v=1"></script>
+<script src="assets/v4/future.js?v=2"></script>
 </body>
 </html>
