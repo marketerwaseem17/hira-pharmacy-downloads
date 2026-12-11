@@ -1,0 +1,7 @@
+# Permanent redirect: nayahiradigital.store -> hirasystems.com/pharmacy/ (set up 2026-12-08).
+# Only acts on the old domain, so it is harmless anywhere else. Keep it in every upload
+# of the old site; deleting it brings the old site back.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?nayahiradigital\.store$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://hirasystems.com/pharmacy/$1 [R=301,L]

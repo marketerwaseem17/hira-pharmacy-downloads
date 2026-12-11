@@ -1,6 +1,6 @@
 # Hira Pharmacy — downloads
 
-Landing page and installer downloads for **Hira Pharmacy**, offline pharmacy management software for Windows by Hira Technologies.
+Landing page and installer downloads for **Hira Pharmacy**, offline pharmacy management software for Windows by Hira Systems.
 
 - Landing page: https://marketerwaseem17.github.io/hira-pharmacy-downloads/
 - Latest installer (starts downloading immediately): https://github.com/marketerwaseem17/hira-pharmacy-downloads/releases/latest/download/Hira-Pharmacy-Setup.exe
