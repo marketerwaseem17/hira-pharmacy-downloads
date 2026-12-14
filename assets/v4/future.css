@@ -180,3 +180,18 @@ footer{padding-bottom:76px}
 .offer-row b{color:#4ade80;font-weight:700}
 .hero .offer-row+.small{margin-top:14px;opacity:.8}
 @media(max-width:560px){.offer-row{gap:6px}.offer-row span{font-size:.88rem;padding:6px 12px}}
+
+/* phones: no floating 3D shapes or chips that drift over the text, nothing wider than the screen, a steady headline */
+@media(max-width:860px){
+  html,body{overflow-x:clip}
+  .hero{overflow:hidden}
+  .hero canvas,.live3d canvas{display:none}
+  .chip,.anim .chip{display:none!important;animation:none}
+  .stage{perspective:none}
+  .glass,.glass.tour{transform:none!important;rotate:none!important;translate:none!important}
+  .hero h1{max-width:100%;font-size:clamp(1.85rem,8.4vw,2.6rem);line-height:1.12;text-wrap:balance}
+  .hero .lead{font-size:1rem;line-height:1.55;max-width:34em;margin-inline:auto}
+  .hero .cta{flex-direction:column;align-items:stretch}
+  .hero .cta .btn{width:100%}
+  img,video,svg{max-width:100%}
+}
