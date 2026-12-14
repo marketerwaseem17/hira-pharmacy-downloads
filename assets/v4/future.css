@@ -172,3 +172,11 @@ footer{padding-bottom:76px}
 .tour .hear[hidden]{display:none}
 .tour .hear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:860px){.glass.tour{padding:8px;border-radius:18px}.stage:has(.tour){margin-bottom:32px}.tour .hear{position:static;margin:8px auto 0;width:100%;justify-content:center;border-radius:12px}}
+
+/* hero: download + WhatsApp side by side, and the offer as three small pills (replaces the removed free-trial button and line) */
+.hero .cta{gap:12px}
+.offer-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;max-width:720px}
+.offer-row span{padding:8px 16px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(255,255,255,.08);color:#dbe6ff;font-size:.95rem;line-height:1.3}
+.offer-row b{color:#4ade80;font-weight:700}
+.hero .offer-row+.small{margin-top:14px;opacity:.8}
+@media(max-width:560px){.offer-row{gap:6px}.offer-row span{font-size:.88rem;padding:6px 12px}}
