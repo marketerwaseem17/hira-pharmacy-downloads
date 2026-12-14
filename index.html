@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v3/home.css?v=2">
 <link rel="stylesheet" href="assets/v3/motion.css?v=2">
-<link rel="stylesheet" href="assets/v4/future.css?v=8">
+<link rel="stylesheet" href="assets/v4/future.css?v=9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pharmacy Software in Pakistan | Medical Store Software — Hira">
 <meta property="og:description" content="Billing, expiry alerts, udhaar, purchases and reports in one offline pharmacy app.">
@@ -332,10 +332,10 @@
 <script src="assets/v4/future.js?v=2"></script>
 <script>
 (function(){var h=document.querySelector('.hero');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-h.classList.add('ld-run');var p=document.getElementById('ldp'),b=document.getElementById('ldb'),t0=performance.now(),D=2400;
-function end(){h.classList.remove('ld-run');h.classList.add('ld-done')}
+h.classList.add('ld-run');var p=document.getElementById('ldp'),b=document.getElementById('ldb'),t0=performance.now(),D=2200;
+function end(){h.style.removeProperty('--p');h.classList.remove('ld-run')}
 setTimeout(end,5000);
-(function f(t){var k=Math.min(1,(t-t0)/D),v=Math.round((1-Math.pow(1-k,2.2))*100);p.textContent=v;b.style.width=v+'%';if(k<1)requestAnimationFrame(f);else setTimeout(end,250)})(t0);
+(function f(t){var k=Math.min(1,(t-t0)/D),v=Math.round((1-Math.pow(1-k,2))*100);p.textContent=v;b.style.width=v+'%';h.style.setProperty('--p',(v*1.14)+'%');if(k<1)requestAnimationFrame(f);else setTimeout(end,300)})(t0);
 })();
 </script>
 </body>

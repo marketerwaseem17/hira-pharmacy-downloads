@@ -196,16 +196,18 @@ footer{padding-bottom:76px}
   img,video,svg{max-width:100%}
 }
 
-/* hero headline: a short "loading" that turns into the headline */
+/* hero headline: one clear sequence. A thin loader sits above the headline, the headline is drawn in line by line as it fills,
+   then the loader folds away and the rest of the hero fades in. Without script or with reduced motion, everything is simply there. */
 .hh{position:relative}
-.hero h1{transition:opacity .8s ease,filter .8s ease,transform .8s ease}
-.hero.ld-run h1{opacity:0;filter:blur(12px);transform:translateY(10px)}
-.ld{display:none;position:absolute;inset:0;margin:auto;max-width:420px;align-content:center;text-align:center}
-.hero.ld-run .ld{display:grid}
-.ld-label{display:block;margin-bottom:10px;font-size:1rem;font-weight:600;color:#c4d1ef}
+.ld{display:block;max-height:0;opacity:0;overflow:hidden;margin:0 auto;max-width:360px;text-align:center;transition:max-height .5s ease,opacity .4s ease,margin .5s ease}
+.hero.ld-run .ld{max-height:64px;opacity:1;margin:0 auto 18px}
+.ld-label{display:block;margin-bottom:8px;font-size:.92rem;font-weight:600;color:#c4d1ef;letter-spacing:.01em}
 .ld-label b{color:#4ade80;font-variant-numeric:tabular-nums}
-.ld-bar{display:block;height:8px;border-radius:99px;background:#ffffff1f;overflow:hidden}
+.ld-bar{display:block;height:6px;border-radius:99px;background:#ffffff1f;overflow:hidden}
 .ld-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#4ade80,#e0f2fe)}
+.hero.ld-run h1{-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--p,0%) - 14%),transparent var(--p,0%));mask-image:linear-gradient(180deg,#000 calc(var(--p,0%) - 14%),transparent var(--p,0%))}
+.hero.ld-run .lead,.hero.ld-run .cta,.hero.ld-run .offer-row,.hero.ld-run .small,.hero.ld-run .era{opacity:0;transform:translateY(8px)}
+.hero .lead,.hero .cta,.hero .offer-row,.hero .small,.hero .era{transition:opacity .6s ease,transform .6s ease}
 .grad{background:linear-gradient(90deg,#4ade80,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1{max-width:15em}
 
