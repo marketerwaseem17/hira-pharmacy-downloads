@@ -220,3 +220,6 @@ footer{padding-bottom:76px}
 .hero canvas{z-index:0}
 .hero .wrap>*:not(canvas):not(.cloud){position:relative;z-index:1}
 .hero .lead{max-width:34em;margin-inline:auto}
+
+.ld-pct{white-space:nowrap}
+.hero h1{position:relative;z-index:2}
